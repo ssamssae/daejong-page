@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const repo = 'https://github.com/ssamssae/jarvis-mac';
 const stages = [
   ['무음으로 발화 끝 판정', '0.90초'],
   ['로컬 음성 인식', '0.40초'],
@@ -19,11 +18,11 @@ const stages = [
     <a class="back" href="/">← 작업장으로</a>
     <header class="story-hero">
       <div>
-        <p class="eyebrow">자비스 · 오픈소스 실험</p>
+        <p class="eyebrow">자비스 · 끝난 실험</p>
         <h1>자비스를 불렀더니,<br /><em>네스트가 답했다.</em></h1>
         <p class="lead">키보드를 내려놓고 Mac에 말을 걸었다.<br />질문을 알아듣고 만든 답변이 집에 있던 스피커로 흘러나왔다.</p>
-        <div class="links"><a class="button primary" href={repo}>GitHub에서 코드 보기 ↗</a><a class="button" href="#measured">실측 결과 읽기 ↓</a></div>
-        <p class="dateline">강대종 · 2026.09.23 · macOS 실험 프로젝트</p>
+        <div class="links"><a class="button primary" href="#measured">실측 결과 읽기 ↓</a></div>
+        <p class="dateline">강대종 · 2026.09.23 · macOS 실험 프로젝트 · 2026.11.03 실험 종료(코드 저장소 비공개)</p>
       </div>
       <aside class="voice-note" aria-label="실제로 확인한 대화">
         <div class="note-top"><span class="signal" aria-hidden="true"></span> 실제 마이크로 부른 첫 질문</div>
@@ -66,7 +65,7 @@ const stages = [
     </section>
 
     <section class="open-code" aria-labelledby="open-title">
-      <div><p class="eyebrow">04 / 뜯어보기</p><h2 id="open-title">연결 코드를 공개한다.</h2><p>메뉴 막대 앱, 로컬 호출 판정, Cursor 연결, 네스트 출력, 설치 안내를 독립 저장소에 담았다. 자기 Mac과 스피커에 맞춰 읽고 바꿀 수 있다.</p><a class="button primary" href={repo}>Jarvis Mac · GitHub ↗</a></div>
+      <div><p class="eyebrow">04 / 뜯어보기</p><h2 id="open-title">연결 코드는 지금 비공개다.</h2><p>메뉴 막대 앱, 로컬 호출 판정, Cursor 연결, 네스트 출력, 설치 안내를 독립 저장소에 담았다. 2026년 11월 3일 실험을 끝내면서 저장소를 비공개로 돌렸다.</p></div>
       <div class="release-notes"><h3>직접 사용하기 전에</h3><ul><li>연결 코드는 MIT 라이선스다. Cursor와 macOS, 음성 모델은 각자의 조건을 따른다.</li><li>개인 기기명·인증정보·음성 원본·운영 기록은 공개하지 않는다.</li><li>공개용 기본 인식기는 사용자가 설치하는 whisper.cpp CLI 어댑터다. 위 실측은 입타의 상주 인식기를 쓴 결과로, 공개 버전의 속도를 보장하지 않는다.</li><li>완성형 범용 비서가 아닌 개발자용 실험이다. 현재 기본 근거 조회는 하늘·노을 질문에 한정되고, 일반 웹 검색과 끼어들기는 미지원이다.</li></ul></div>
     </section>
   </article>
