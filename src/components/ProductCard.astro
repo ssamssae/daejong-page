@@ -10,24 +10,32 @@ interface Product {
   desc: string;
   links: { label: string; url: string; disabled?: boolean }[];
 }
-const { item, kind, label, index } = Astro.props as {
+// T-261129-019: catalog={false} = 카탈로그 밖 칸(토스 미니앱)에서 같은 카드 모양만 빌려 쓴다.
+//   거르기·검색·그림 검사(data-catalog-item·data-product-id)와 이용 정보 표(ProductFacts)는 카탈로그 카드에만 붙는다.
+const { item, kind, label, index, catalog = true } = Astro.props as {
   item: Product;
   kind: string;
   label: string;
   index: number;
+  catalog?: boolean;
 };
 const icon = item.icon;
-const facts = allFacts[item.name as keyof typeof allFacts];
+const facts = catalog ? allFacts[item.name as keyof typeof allFacts] : undefined;
+const catalogAttrs = catalog
+  ? {
+      "data-product-id": item.id,
+      "data-catalog-item": "",
+      "data-kind": kind,
+      "data-search": `${item.name} ${item.desc} ${item.status} ${label} ${facts.price} ${facts.platform} ${facts.account}`,
+    }
+  : {};
 const glyph =
   kind === "tool" ? ">_" : kind === "ebook" ? "Aa" : item.name.slice(0, 1);
 ---
 
 <article
   class={`catalog-card mb-card kind-${kind}`}
-  data-product-id={item.id}
-  data-catalog-item
-  data-kind={kind}
-  data-search={`${item.name} ${item.desc} ${item.status} ${label} ${facts.price} ${facts.platform} ${facts.account}`}
+  {...catalogAttrs}
 >
   <div class="catalog-top">
     <span class="product-icon" aria-hidden="true"
@@ -43,7 +51,7 @@ const glyph =
   <h3 class="mb-card-title">{item.name}</h3>
   <p class="description mb-card-text">{item.desc}</p>
   <div class="catalog-bottom">
-    <ProductFacts name={item.name} /><div class="catalog-links">
+    {catalog && <ProductFacts name={item.name} />}<div class="catalog-links">
       {
         item.links.map((link) =>
           link.disabled ? (

@@ -5,20 +5,23 @@ import ProductExamples from "../components/ProductExamples.astro";
 import IptaDemo from "../components/IptaDemo.astro";
 import BridgeDemo from "../components/BridgeDemo.astro";
 import ProductCard from "../components/ProductCard.astro";
-import { apps, saas, tools, ebooks, retiredProducts, productCounts } from "../data/products";
+import { apps, saas, tools, ebooks, miniApps, webTools, retiredProducts, productCounts } from "../data/products";
+// T-261129-019: 쉬운 글 검사기(소스 비공개 크롬 확장)가 들어와서 도구 묶음 이름을 「오픈소스」에서 「공개 도구」로 바꿨다(회사 홈 메뉴 이름과 같음).
 const categories = [
   { kind: "saas", label: "웹 서비스", items: saas },
   { kind: "app", label: "모바일 앱", items: apps },
-  { kind: "tool", label: "오픈소스", items: tools },
+  { kind: "tool", label: "공개 도구", items: tools },
   { kind: "ebook", label: "전자책", items: ebooks },
 ].filter(category => category.items.length > 0);
+// 토스 미니앱 칸은 카탈로그 카드와 같은 모양을 빌려 쓴다(ProductCard catalog={false}).
+const miniAppCards = miniApps.map(app => ({ ...app, status: "토스 미니앱", links: [{ label: "토스에서 열기", url: app.href }] }));
 
 ---
 
 <Layout
   bodyClass="catalog-page"
   title="제품 — 마이너스베타스튜디오"
-  description="현재 제공하는 모바일 앱과 오픈소스 도구, 서비스·판매 종료 기록을 확인하세요."
+  description="현재 제공하는 모바일 앱과 토스 미니앱, 무료 웹 도구, 공개 도구, 서비스·판매 종료 기록을 확인하세요."
 >
   <section class="studio-hero" aria-labelledby="page-title"><p class="studio-label">직접 만들어 쓰는 도구들</p><h1 id="page-title">작은 제품,<br/><span>쓸모 있는 일상.</span></h1><p class="studio-lead">기록하고, 연결하고, 새로운 시작을 돕는 앱과 공개 도구예요.</p></section>
   <NlVisitBeacon />
@@ -99,13 +102,21 @@ const categories = [
       </p></noscript
     >
   </section>
+  <section class="side-products" id="toss-miniapps" aria-labelledby="miniapps-title">
+    <div class="section-head"><div><h2 id="miniapps-title">토스 미니앱</h2></div><p>토스 앱에서 설치 없이 바로 써요.</p></div>
+    <div class="catalog-grid">{miniAppCards.map((item, index) => <ProductCard item={item} index={index} kind="miniapp" label="토스 미니앱" catalog={false} />)}</div>
+  </section>
+  <section class="side-products" id="web-tools" aria-labelledby="web-tools-title">
+    <div class="section-head"><div><h2 id="web-tools-title">무료 웹 도구</h2></div><p>설치 없이 브라우저에서 바로 써요.</p></div>
+    <ul class="tool-list">{webTools.map(tool => <li class="tool-row" data-tool-id={tool.id}><div><strong>{tool.name}</strong><p>{tool.desc}</p></div><a class="mb-link" href={tool.href} target="_blank" rel="noopener noreferrer" aria-label={`${tool.name} — 열기 (새 창)`}>열기 <span aria-hidden="true">↗</span></a></li>)}</ul>
+  </section>
   <section class="retired-products" id="retired-products" aria-labelledby="retired-title">
     <h2 id="retired-title">종료한 제품과 서비스</h2>
-    <p>2026년 10월 3일 기준이에요. 앱은 신규 배포를 종료했으며, 기존 설치본의 데이터 삭제를 뜻하지 않아요. 무료 실습 양식도 2026년 10월 4일 공개 제공을 종료했어요.</p>
+    <p>날짜는 종료한 날이에요. 앱은 신규 배포를 종료했으며, 기존 설치본의 데이터 삭제를 뜻하지 않아요. 무료 실습 양식도 2026년 10월 4일 공개 제공을 종료했어요.</p>
     <ul>{retiredProducts.map(item => <li class="mb-row"><strong>{item.name}</strong><span>{item.status} · <time datetime={item.date}>{item.date}</time></span></li>)}</ul>
   </section>
   <details class="product-demos"><summary>제품 화면과 사용 예시</summary><ProductExamples /><IptaDemo /><BridgeDemo /></details>
-  <p class="comparison-note">비용·지원·가입 정보 확인: 2026-09-22. 운영·종료 상태 확인: 2026-10-04. 스토어별 인앱 구매와 연결 서비스 요금은 해당 안내를 확인하세요.</p>
+  <p class="comparison-note">비용·지원·가입 정보 확인: 2026-09-22(새로 넣은 앱·도구는 2026-11-29). 운영·종료 상태 확인: 2026-11-29. 스토어별 인앱 구매와 연결 서비스 요금은 해당 안내를 확인하세요.</p>
   <aside class="making-note">
     <span class="note-star" aria-hidden="true">✳</span><div>
       <h2>완성보다, 계속 만드는 마음.</h2><p>
@@ -129,6 +140,42 @@ const categories = [
       margin-top: var(--tone-section-gap);
       padding-top: var(--tone-space-4);
       border-top: 1px solid var(--border);
+    }
+    /* T-261129-019: 토스 미니앱·무료 웹 도구 칸. 머리말은 공용 .section-head, 카드는 .catalog-grid 를 그대로 쓴다. */
+    .side-products {
+      margin-top: var(--tone-section-gap);
+    }
+    .side-products > .section-head {
+      margin-bottom: var(--tone-space-4);
+    }
+    .tool-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tool-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--tone-space-3);
+      padding-block: var(--tone-space-3);
+      border-top: 1px solid var(--border);
+    }
+    .tool-row strong {
+      display: block;
+      font: var(--tone-weight-bold) var(--tone-body-size) / var(--tone-body-line) var(--tone-font);
+    }
+    .tool-row p {
+      margin: var(--tone-space-1) 0 0;
+      color: var(--fg-mute);
+      font-size: var(--tone-caption-size);
+      line-height: var(--tone-caption-line);
+      word-break: keep-all;
+    }
+    .tool-row a {
+      flex-shrink: 0;
+      white-space: nowrap;
     }
     .retired-products > p {
       font-size: var(--tone-label-size);

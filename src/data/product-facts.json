@@ -1,10 +1,10 @@
 {
   "Jarvis Mac": {
-    "price": "연결 코드 무료 · Cursor 이용 조건 별도",
+    "price": "실험 종료",
     "platform": "macOS · Google Nest / Cast",
-    "account": "기존 Cursor 로그인 필요",
-    "source": "https://github.com/ssamssae/jarvis-mac",
-    "checkedAt": "2026-09-23"
+    "account": "신규 이용 종료",
+    "source": "https://work.kangdaejong.com/products/#retired-products",
+    "checkedAt": "2026-11-29"
   },
   "한줄일기": {
     "price": "무료 다운로드 · 광고 제거 유료",
@@ -20,7 +20,7 @@
     "source": "https://apps.apple.com/kr/app/id6762068073",
     "checkedAt": "2026-09-22"
   },
-  "더치페이 계산기": {
+  "나눠요": {
     "price": "무료 다운로드",
     "platform": "iOS · Android",
     "account": "가입 없이 사용",
@@ -173,5 +173,61 @@
     "account": "이용 조건은 스토어에서 확인",
     "source": "https://kangdaejong.com/",
     "checkedAt": "2026-10-04"
+  },
+  "살아있음": {
+    "price": "무료 다운로드",
+    "platform": "iOS · Android",
+    "account": "가입 없이 초대 링크로 연결",
+    "source": "https://kangdaejong.com/support-stillhere/",
+    "checkedAt": "2026-11-29"
+  },
+  "우리 사이": {
+    "price": "무료 다운로드",
+    "platform": "iOS · Android",
+    "account": "짝꿍에게 초대를 보내 연결",
+    "source": "https://kangdaejong.com/our-sai/support/",
+    "checkedAt": "2026-11-29"
+  },
+  "노래찾기": {
+    "price": "무료 다운로드",
+    "platform": "iOS",
+    "account": "가입 없이 사용",
+    "source": "https://kangdaejong.com/privacy-noraechatgi/",
+    "checkedAt": "2026-11-29"
+  },
+  "할일요": {
+    "price": "무료 다운로드",
+    "platform": "Android",
+    "account": "가입 없이 사용",
+    "source": "https://kangdaejong.com/privacy-halilyo/",
+    "checkedAt": "2026-11-29"
+  },
+  "모여요": {
+    "price": "무료 다운로드",
+    "platform": "Android",
+    "account": "보기는 로그인 없이 · 참여는 카카오 로그인",
+    "source": "https://kangdaejong.com/work/privacy-moyeoyo.html",
+    "checkedAt": "2026-11-29"
+  },
+  "통역요": {
+    "price": "무료 다운로드",
+    "platform": "Android",
+    "account": "가입 없이 사용",
+    "source": "https://kangdaejong.com/privacy-tongyeokyo/",
+    "checkedAt": "2026-11-29"
+  },
+  "말해줘": {
+    "price": "무료 다운로드 · 광고 제거 유료",
+    "platform": "Android",
+    "account": "가입 없이 사용",
+    "source": "https://kangdaejong.com/privacy-malhaejwo/",
+    "checkedAt": "2026-11-29"
+  },
+  "쉬운 글 검사기": {
+    "price": "무료 · 광고 없음",
+    "platform": "크롬 확장(PC)",
+    "account": "가입 없이 사용",
+    "source": "https://kangdaejong.com/privacy-easy-writing/",
+    "checkedAt": "2026-11-29"
   }
 }

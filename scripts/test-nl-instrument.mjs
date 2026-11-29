@@ -70,6 +70,13 @@ test('retired app store links no longer have purchase hops', () => {
   assert.equal(matchHref(allowlist(), 'https://apps.apple.com/kr/app/id6811111727').product, 'calc-alarm');
 });
 
+test('chrome web store: only our extension id gets a slug (T-261129-019)', () => {
+  assert.equal(slugForUrl('https://chromewebstore.google.com/detail/annognjibpjomgopeakkbcnbabgpbpol'), 'easy-writing');
+  assert.equal(slugForUrl('https://chromewebstore.google.com/detail/some-name/annognjibpjomgopeakkbcnbabgpbpol'), 'easy-writing');
+  assert.equal(slugForUrl('https://chromewebstore.google.com/detail/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'), null);
+  assert.equal(slugForUrl('https://chromewebstore.google.com/'), null);
+});
+
 test('open redirect: unknown hop is rejected', () => {
   const list = allowlist();
   assert.equal(lookupHop(list, 'not-a-product'), null);
