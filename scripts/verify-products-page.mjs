@@ -15,7 +15,7 @@ const productsCss = fs.readdirSync(assetDir)
   .join('\n');
 const required = [
   '심플 가계부', '계산기알람', '종료한 제품과 서비스', '2026-10-03',
-  '행운번호 생성기', '한장궁합 가족 리포트', 'Callta', '문의노트',
+  '행운번호 생성기', '한장궁합 가족 리포트', '한장상호 — 가게 이름 짓기', 'Callta', '문의노트',
   'Local Telegram Bridge', 'local-telegram-bridge/releases/latest',
 ];
 
