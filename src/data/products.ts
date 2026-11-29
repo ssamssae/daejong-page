@@ -17,15 +17,15 @@ export const apps = [
   },
   {
     name: '메모요', ...productIcon('memoyo'), status: 'iOS · Android LIVE',
-    desc: '심플한 다크 테마 메모 앱. 복수 선택 삭제를 지원하는 가벼운 메모 도구.',
+    desc: '생각날 때 바로 적는 메모장.',
     links: [
       { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6762068073?pt=128771490&ct=workshop&mt=8' },
       { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.simple_memo_app' },
     ],
   },
   {
-    name: '더치페이 계산기', ...productIcon('dutchpay'), status: 'iOS LIVE · Android LIVE',
-    desc: '여러 명이 먹은 자리를 편하게 나눠 내는 정산 도우미. 금액·인원수 입력만으로 바로 정산.',
+    name: '나눠요', ...productIcon('dutchpay'), status: 'iOS LIVE · Android LIVE',
+    desc: '모임 비용을 나누고 룰렛·사다리·제비뽑기로 정해요.',
     links: [
       { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6762072499?pt=128771490&ct=workshop&mt=8' },
       { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.dutchpay' },
@@ -53,6 +53,59 @@ export const apps = [
     links: [
       { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6811111727?pt=128771490&ct=workshop&mt=8' },
       { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.ireonayo' },
+    ],
+  },
+  // T-261129-019: 회사 홈 정본(kangdaejong-com main src/data/home.ts apps)과 같은 이름·한 줄 설명·스토어.
+  //   스토어 공개 = 2026-11-29 iTunes lookup·Google Play 쪽 200 실측. 그림이 없는 앱은 공용 목록의 글자 표식 예외다.
+  {
+    name: '살아있음', ...productIcon('stillhere'), status: 'iOS LIVE · Android LIVE',
+    desc: '최대 5명과 하루 한 번 서로의 안부를 나눠요.',
+    links: [
+      { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6812609143?pt=128771490&ct=workshop&mt=8' },
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.stillhere' },
+    ],
+  },
+  {
+    name: '우리 사이', ...productIcon('oursai'), status: 'iOS LIVE · Android LIVE',
+    desc: '사진과 일기, 기념일로 둘만의 일상을 남겨요.',
+    links: [
+      { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6816725770?pt=128771490&ct=workshop&mt=8' },
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.woorisai.our_sai' },
+    ],
+  },
+  {
+    name: '노래찾기', ...productIcon('noraechatgi'), status: 'iOS LIVE',
+    desc: '버튼 한 번으로 주변 음악의 제목과 가수를 찾아요.',
+    links: [
+      { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6820080312?pt=128771490&ct=workshop&mt=8' },
+    ],
+  },
+  {
+    name: '할일요', ...productIcon('halilyo'), status: 'Android LIVE',
+    desc: '오늘과 예정, 프로젝트로 할 일을 정리해요.',
+    links: [
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.halilyo' },
+    ],
+  },
+  {
+    name: '모여요', ...productIcon('moyeoyo'), status: 'Android LIVE',
+    desc: '모일 장소와 시간을 지도에서 함께 정해요.',
+    links: [
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.moyeoyo' },
+    ],
+  },
+  {
+    name: '통역요', ...productIcon('tongyeokyo'), status: 'Android LIVE',
+    desc: '한국어와 영어·중국어·일본어·스페인어·러시아어 대화를 폰 안에서 두 줄 자막으로 보여 줘요.',
+    links: [
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.tongyeokyo' },
+    ],
+  },
+  {
+    name: '말해줘', ...productIcon('malhaejwo'), status: 'Android LIVE',
+    desc: '글자로 쓰거나 작게 말하면, 폰 스피커가 크게 대신 말해 줘요.',
+    links: [
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.ssamssae.malhaejwo' },
     ],
   },
 ];
@@ -89,22 +142,24 @@ export const bridges = {
   grokbot: { version: '0.1.0', repo: grokbotRepo },
 } as const;
 
+// T-261129-019: Jarvis Mac 은 뺐다(11/03 오프보딩, 저장소 비공개라 GitHub 링크 404) → retired-products.json 「종료」 묶음.
 export const tools = [
-  {
-    name: 'Jarvis Mac', ...productIcon('jarvis'), status: 'macOS · 오픈소스 · 실험',
-    desc: 'Mac 마이크의 호출어로 Cursor에 질문하고 Google Nest에서 답을 듣는 음성 비서 실험. 실제 발화·1회 청취와 응답 지연까지 확인했어요.',
-    links: [
-      { label: '제작기와 실측', url: 'https://work.kangdaejong.com/jarvis/' },
-      { label: 'GitHub', url: 'https://github.com/ssamssae/jarvis-mac' },
-    ],
-  },
   {
     name: '입타 (Ipta)', ...productIcon('ipta'), status: 'Mac · Windows · 오픈소스',
     desc: 'Mac · Windows용 한국어 음성 입력. 받아쓰기는 내 컴퓨터에서 처리하고, AI 문장 다듬기는 선택해서 사용해요.',
     links: [
-      { label: 'Mac 다운로드', url: 'https://github.com/ssamssae/ipta/releases/tag/v0.1.24' },
-      { label: 'Windows 다운로드', url: 'https://github.com/ssamssae/ipta/releases/tag/v0.1.25' },
+      // T-261129-019: 최신 릴리스 = Mac v0.1.31·Windows v0.1.30(2026-11-29 gh release list 실측, 회사 홈 /ipta/ 와 같음).
+      { label: 'Mac 다운로드', url: 'https://github.com/ssamssae/ipta/releases/tag/v0.1.31' },
+      { label: 'Windows 다운로드', url: 'https://github.com/ssamssae/ipta/releases/tag/v0.1.30' },
       { label: '사용 안내', url: 'https://kangdaejong.com/ipta/' },
+    ],
+  },
+  {
+    // T-261129-019: 회사 홈 정본의 쉬운 글 검사기 카드와 같은 설명·주소. 소스는 공개하지 않은 크롬 확장이다.
+    name: '쉬운 글 검사기', ...productIcon('easy-writing'), status: '크롬 확장 · 무료 · 광고 없음',
+    desc: '긴 문장·어려운 말·겹친 피동·영어 낱말을 찾아 쉬운 한국어로 고치게 도와줘요. 글은 이 컴퓨터 밖으로 보내지 않아요.',
+    links: [
+      { label: '크롬 웹스토어에서 받기', url: 'https://chromewebstore.google.com/detail/annognjibpjomgopeakkbcnbabgpbpol' },
     ],
   },
   {
@@ -155,6 +210,30 @@ export const tools = [
       { label: 'Release', url: `${bridges.grokbot.repo}/releases/latest` },
     ],
   },
+];
+
+// T-261129-019: 토스 미니앱·무료 웹 도구 — 회사 홈 정본(kangdaejong-com main src/data/home.ts miniApps·webTools)과
+//   같은 이름·한 줄 설명·주소(2026-11-29 curl 200 실측). 카탈로그 카드가 아니라 제품 쪽 아래 칸으로 그린다:
+//   메모요·한줄일기·모여요·첫이름은 이미 카탈로그 카드가 있고(제품 하나 = 카드 하나, verify-product-icons),
+//   웹 도구는 공용 제품 목록(catalog.json)에 없다. 주소 칸 이름이 url 이 아니라 href 인 것도 그래서다
+//   — 뉴스레터 링크 허용 목록(nl-product-links)은 카탈로그 카드 링크만 담는다.
+export const miniApps = [
+  { ...productIcon('tojeong'), name: '천원 토정비결', desc: '2027 정미년 한 해 풀이.', href: 'https://tossminiapp.com/d/cheonwon-tojeong' },
+  { ...productIcon('cheotireum'), name: '첫이름', desc: '사주와 한자로 고른 아기 이름.', href: 'https://tossminiapp.com/d/cheotireum' },
+  { ...productIcon('memoyo'), name: '메모요', desc: '빠르게 적고 쉽게 정리하는 메모장.', href: 'https://tossminiapp.com/d/memoyo' },
+  { ...productIcon('hanjul'), name: '한줄일기', desc: '하루 한 줄과 기분을 남겨요.', href: 'https://tossminiapp.com/d/hanjul' },
+  { ...productIcon('marriage-benefit'), name: '우리 결혼 지원금', desc: '우리 동네 결혼 축하금 모아 보기.', href: 'https://tossminiapp.com/d/woori-gyeolhon-jiwon' },
+  { ...productIcon('baby-benefit'), name: '우리 아기 지원금', desc: '우리 동네 출산 지원금 한눈에 보기.', href: 'https://tossminiapp.com/d/woori-agi-jiwon' },
+  { ...productIcon('geulbang'), name: '글방', desc: '필요한 글을 골라 받아요.', href: 'https://tossminiapp.com/d/geulbang' },
+  { ...productIcon('moyeoyo'), name: '모여요', desc: '모일 곳과 시간을 같이 정해요.', href: 'https://tossminiapp.com/d/ssot-seongji' },
+];
+
+export const webTools = [
+  { id: 'yeonmal', name: '연말정산 미리 계산기 2026', desc: '연봉과 올해 쓴 돈을 넣으면 2027년 1월 연말정산 환급·추가 납부를 미리 계산해요.', href: 'https://yeonmal.kangdaejong.com/?src=kdj-tools' },
+  { id: 'calendar', name: '2027 달력 만들기', desc: '공휴일·대체공휴일·음력을 넣은 2027년 달력을 A4·탁상 크기 그림이나 PDF로 받아 인쇄해요.', href: 'https://calendar.kangdaejong.com/?src=kdj-tools' },
+  { id: 'jibang', name: '지방 만들기', desc: '관계와 본관·성씨만 고르면 제사·차례에 쓰는 지방을 실제 크기 PDF로 만들어요.', href: 'https://jibang.kangdaejong.com/?src=kdj-tools' },
+  { id: 'docbox', name: '신분증 가리개', desc: '신분증·등본 사진의 주민번호 뒷자리를 가리고 「제출용」 표시를 넣어 저장해요.', href: 'https://docbox.kangdaejong.com/?src=kdj-tools' },
+  { id: 'talkyear', name: '우리 방 결산', desc: '카톡 대화 파일을 넣으면 사람별 말 수·자주 쓴 말·시간대를 보여 주고 올해 결산 카드를 만들어요.', href: 'https://talkyear.kangdaejong.com/?src=kdj-tools' },
 ];
 
 export const ebooks = [];

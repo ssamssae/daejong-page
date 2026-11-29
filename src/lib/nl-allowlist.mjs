@@ -30,6 +30,10 @@ export const APPLE_IDS = {
   '6811111727': 'calc-alarm',
   '6766077265': 'lottocalc',
   '6791480413': 'cheotireum',
+  // T-261129-019: 제품 쪽에 새로 넣은 앱.
+  '6812609143': 'stillhere',
+  '6816725770': 'our-sai',
+  '6820080312': 'noraechatgi',
 };
 
 /** Play applicationId → product slug */
@@ -46,6 +50,18 @@ export const PLAY_IDS = {
   'com.daejongkang.lottocalc': 'lottocalc',
   'com.daejongkang.cheotireum': 'cheotireum',
   'com.minusbeta.babmeokja': 'babmeokja',
+  // T-261129-019: 제품 쪽에 새로 넣은 앱.
+  'com.daejongkang.stillhere': 'stillhere',
+  'com.woorisai.our_sai': 'our-sai',
+  'com.daejongkang.halilyo': 'halilyo',
+  'com.daejongkang.moyeoyo': 'moyeoyo',
+  'com.daejongkang.tongyeokyo': 'tongyeokyo',
+  'com.ssamssae.malhaejwo': 'malhaejwo',
+};
+
+/** Chrome Web Store extension id → product slug (T-261129-019) */
+export const CHROME_EXTENSIONS = {
+  'annognjibpjomgopeakkbcnbabgpbpol': 'easy-writing',
 };
 
 export const HOST_SLUGS = {
@@ -96,6 +112,7 @@ export function isKnownProduct(product) {
   if (Object.values(PLAY_IDS).includes(p)) return true;
   if (Object.values(HOST_SLUGS).includes(p)) return true;
   if (Object.values(GITHUB_REPOS).includes(p)) return true;
+  if (Object.values(CHROME_EXTENSIONS).includes(p)) return true;
   return /^ebook-\d+$/.test(p);
 }
 
@@ -124,6 +141,10 @@ export function slugForUrl(raw) {
     return gig ? `ebook-${gig[1]}` : null;
   }
   if (HOST_SLUGS[url.hostname]) return HOST_SLUGS[url.hostname];
+  if (url.hostname === 'chromewebstore.google.com') {
+    const ext = path.match(/^\/detail\/(?:[^/]+\/)?([a-p]{32})$/)?.[1];
+    return (ext && CHROME_EXTENSIONS[ext]) || null;
+  }
   if (url.hostname === 'github.com') {
     const parts = path.split('/').filter(Boolean);
     if (parts.length >= 2) {

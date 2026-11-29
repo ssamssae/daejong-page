@@ -70,5 +70,11 @@
     "kind": "tool",
     "status": "서비스 종료",
     "date": "2026-11-18"
+  },
+  {
+    "name": "Jarvis Mac",
+    "kind": "tool",
+    "status": "실험 종료",
+    "date": "2026-11-03"
   }
 ]
