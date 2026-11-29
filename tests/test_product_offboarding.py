@@ -27,8 +27,10 @@ class ProductOffboarding(unittest.TestCase):
         kinds = [card['data-kind'] for card in cards]
         self.assertEqual((kinds.count('app'), kinds.count('saas'), kinds.count('tool')), (13, 1, 8))
         retired = json.loads((ROOT / 'src/data/retired-products.json').read_text())
-        self.assertEqual(len(retired), 13)  # T-261129-019: Jarvis Mac 종료(11/03 오프보딩)
+        self.assertEqual(len(retired), 14)  # T-261129-019: Jarvis Mac 종료(11/03 오프보딩) · T-261129-035: 한장상호 종료(11/29)
         self.assertIn('Jarvis Mac', [item['name'] for item in retired])
+        sangho = [item for item in retired if item['name'].startswith('한장상호')]
+        self.assertEqual([(item['kind'], item['status'], item['date']) for item in sangho], [('saas', '서비스 종료', '2026-11-29')])
         search = ' '.join(card['data-search'] for card in cards)
         self.assertIn('나눠요', search)
         for stale in ['더치페이 계산기', '다크 테마']:
@@ -51,7 +53,7 @@ class ProductOffboarding(unittest.TestCase):
         urls = [a.get('href', '') for tag, a in page.tags if tag == 'a']
         for obsolete in ['com.ssamssae.hankeup', 'id6765536777', 'id6766556759',
                          'id6766077265',
-                         'hanjang.kangdaejong.com', 'taekil.kangdaejong.com', 'kmong.com',
+                         'hanjang.kangdaejong.com', 'taekil.kangdaejong.com', 'sangho.kangdaejong.com', 'kmong.com',
                          'github.com/ssamssae/jarvis-mac']:
             self.assertFalse(any(obsolete in url for url in urls), obsolete)
 
