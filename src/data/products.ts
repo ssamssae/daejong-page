@@ -115,12 +115,15 @@ export const saas = [
     id: 'cheotireum',
     name: '첫이름',
     ...productIcon('cheotireum'),
-    status: '웹 서비스 · 작명서 1,000원',
+    // T-261129-029: 앱 결제 = iPhone·Android 1,200원(cheotireum main lib/pricing_constants.dart), 웹 1,000원.
+    status: '작명서 웹 1,000원 · 앱 1,200원',
     desc: '사주와 부족한 오행, 한자 뜻풀이와 발음·획수를 함께 살펴 가족이 고르는 아기 이름 작명서예요.',
     links: [
       { label: '웹에서 시작하기', url: 'https://cheotireum.kangdaejong.com/' },
       { label: '무료 샘플', url: 'https://cheotireum.kangdaejong.com/sample-report' },
       { label: '한자 확인', url: 'https://cheotireum.kangdaejong.com/hanja-check' },
+      { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6791480413?pt=128771490&ct=workshop&mt=8' },
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.cheotireum' },
     ],
   },
 ];
