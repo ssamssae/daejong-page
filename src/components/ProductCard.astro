@@ -11,7 +11,11 @@ interface Product {
   links: { label: string; url: string; disabled?: boolean }[];
 }
 // T-261129-019: catalog={false} = 카탈로그 밖 칸(토스 미니앱)에서 같은 카드 모양만 빌려 쓴다.
-//   거르기·검색·그림 검사(data-catalog-item·data-product-id)와 이용 정보 표(ProductFacts)는 카탈로그 카드에만 붙는다.
+//   거르기·검색(data-catalog-item·data-kind·data-search)과 이용 정보 표(ProductFacts)는 카탈로그 카드에만 붙는다.
+// T-261129-030: data-product-id 는 카탈로그 밖 카드에도 붙인다. 회사 홈 배포 검사(kangdaejong-com scripts/site-release/contract.mjs
+//   auditProductHtml)가 /work/products/ 의 catalog-card 마다 제품 id 와 승인 그림을 대조한다 — id 가 없으면 「card missing product id」로
+//   회사 홈의 모든 PR 이 막혔다(2026-11-29 15:3x 실측, PR kangdaejong-com#270). 이 쪽 검사(verify-product-icons)는 data-catalog-item 카드만
+//   세므로 같은 제품이 두 칸에 나와도 「제품 하나 = 카드 하나」에 걸리지 않는다.
 const { item, kind, label, index, catalog = true } = Astro.props as {
   item: Product;
   kind: string;
@@ -28,7 +32,7 @@ const catalogAttrs = catalog
       "data-kind": kind,
       "data-search": `${item.name} ${item.desc} ${item.status} ${label} ${facts.price} ${facts.platform} ${facts.account}`,
     }
-  : {};
+  : { "data-product-id": item.id };
 const glyph =
   kind === "tool" ? ">_" : kind === "ebook" ? "Aa" : item.name.slice(0, 1);
 ---
