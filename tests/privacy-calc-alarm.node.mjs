@@ -45,7 +45,20 @@ const leakedFalseClaims = [
   'force-stop 뒤에도',
 ];
 
-const missing = must.filter((item) => !source.includes(item));
+// iOS 알림 설명은 지금 앱 동작과 맞아야 한다 (T-261204-112):
+// iOS 26 이상 = AlarmKit 알람(알람 권한), iOS 25 이하·알람 권한 거절 = 일반 알림.
+const iosAlarmNotes = [];
+if (!(source.includes('AlarmKit') || source.includes('알람 권한')) || !source.includes('iOS 26')) {
+  iosAlarmNotes.push('missing iOS 26 alarm (AlarmKit/알람 권한) branch');
+}
+if (source.includes('iOS는 일반 로컬 알림을 사용하며')) {
+  iosAlarmNotes.push('stale iOS local-notification-only sentence');
+}
+if (!source.includes('고친 날:')) {
+  iosAlarmNotes.push('missing 고친 날: line');
+}
+
+const missing = [...must.filter((item) => !source.includes(item)), ...iosAlarmNotes];
 const leaked = [...leakedDevMeta, ...leakedFalseClaims].filter((item) => source.includes(item));
 
 const hrefs = [...source.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
