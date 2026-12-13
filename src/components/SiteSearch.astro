@@ -100,9 +100,11 @@
           kicker.textContent = sectionLabel(url);
           var title = document.createElement("span");
           title.className = "site-search-title";
+          title.setAttribute("data-i18n-skip", ""); // T-261213-076: 글 제목·발췌는 한국어 그대로
           title.textContent = resultTitle(data);
           var excerpt = document.createElement("span");
           excerpt.className = "site-search-excerpt";
+          excerpt.setAttribute("data-i18n-skip", "");
           excerpt.innerHTML = excerptHtml(data.excerpt);
           link.appendChild(kicker);
           link.appendChild(title);

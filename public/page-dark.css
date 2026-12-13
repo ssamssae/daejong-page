@@ -1,5 +1,7 @@
 /* 정적 페이지(public/privacy*.html·dead-ends/detail.html) 공용 스타일. 색(라이트·다크)과 PC 폭은 T-261013-004 부터
    회사홈 공용 원본 https://kangdaejong.com/brand/current/tokens.css — 각 페이지가 이 파일보다 먼저 읽는다. 여기에는 색 값을 적지 않는다. */
+/* T-261213-076: PC 폭 = 회사 홈과 같은 --tone-page-max(1080px) — src/styles/tokens.css 와 같은 줄 */
+html:root{--page-max:var(--tone-page-max)}
 :root {
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --sans:

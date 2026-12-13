@@ -49,8 +49,8 @@ const ep = (post: Post) => post.data.version?.match(/^ep(\d+)$/i)?.[1];
             <time datetime={post.data.date}>{post.data.date.replaceAll('-', '.')}</time>
             <span>{ep(post) ? `EP.${ep(post)}` : `0${index + 1}`}</span>
           </span>
-          <h3>{post.data.title}</h3>
-          {post.data.summary && <p>{post.data.summary}</p>}
+          <h3 data-i18n-skip>{post.data.title}</h3>
+          {post.data.summary && <p data-i18n-skip>{post.data.summary}</p>}
           <span class="story-read">
             이야기 읽기 <b aria-hidden="true">↗</b>
           </span>
@@ -99,7 +99,7 @@ const ep = (post: Post) => post.data.version?.match(/^ep(\d+)$/i)?.[1];
                   <time datetime={post.data.date}>
                     {post.data.date.slice(5).replace("-", ".")}
                   </time>
-                  <span>{post.data.title}</span>
+                  <span data-i18n-skip>{post.data.title}</span>
                   {post.data.version && <small>{ep(post) ? `EP.${ep(post)}` : post.data.version}</small>}
                   <b aria-hidden="true">↗</b>
                 </a>

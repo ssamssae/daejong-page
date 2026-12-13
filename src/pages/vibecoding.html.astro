@@ -415,8 +415,8 @@ const earlierNotes = [
               <span>{String(index + 1).padStart(2, '0')}</span>
               <time>{note.date}</time>
             </div>
-            <h3>{note.title}</h3>
-            <p>{note.summary}</p>
+            <h3 data-i18n-skip>{note.title}</h3>
+            <p data-i18n-skip>{note.summary}</p>
             <b>원문 보기 <span aria-hidden="true">↗</span></b>
           </a>
         ))}

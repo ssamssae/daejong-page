@@ -4,6 +4,12 @@
    T-261024-058: 제목·설명·간격 값도 공용 톤 값에 연결했다(h1=첫 화면 제목, h2=구역 제목, h3=카드 제목, lead=본문, desc·meta·badge=작은 안내,
    gap-card=space-4, pad-section=section-gap, pad-section-sm=space-6). 단위 없는 줄 간격 비율(--leading-*)·--measure(ch)·자간(--track-*)만 자기 값이다.
    verify-palette-copies 가 이 연결들을 확인한다 — 숫자로 되돌리면 실패. */
+/* T-261213-076: PC 폭을 회사 홈과 같게 한다(2026-12-13 대종님 「기록 탭으로 가니까 가로세로가 넓어졌어 회사탭이랑 다르게」).
+   공용 원본의 --page-max(1440px) 대신 회사 홈과 같은 --tone-page-max(1080px)를 이 사이트 안에서만 html:root 로 덮는다 —
+   공용 헤더·푸터의 --mb-max 도 이 값을 따른다. 레이아웃 밖 정적 쪽(public/page-dark.css)도 같은 줄을 갖는다. */
+html:root {
+  --page-max: var(--tone-page-max);
+}
 :root {
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --sans: var(--tone-font);
