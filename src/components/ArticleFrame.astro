@@ -87,6 +87,8 @@ const context = label === '인사이트'
   </div>
 </div>
 <style>
+  /* T-261213-076: EN 일 때만 보이는 「Korean only」 안내 — 아래 글 머리열(.reading-context)과 같은 폭·같은 오른쪽 정렬 */
+  .lang-ko-only { max-width:900px; /* tone:fixed: 글 머리열 편집 폭(.reading-context 와 같음) */ margin-left:auto; }
   .reading-context { max-width:900px; /* tone:fixed: 글 머리열 편집 폭(본문보다 넓음) */ margin:0 0 var(--tone-space-5) auto; padding:var(--tone-space-3) var(--tone-space-4); background:var(--bg-elev); border-left:3px solid var(--accent); font-size:var(--tone-label-size); line-height:1.8; }
   .reading-context a { display:inline-block; margin-top:var(--tone-space-1); }
   .reading-neighbors { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:var(--tone-space-3); margin-top:var(--tone-space-6); }
