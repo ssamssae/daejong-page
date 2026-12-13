@@ -251,3 +251,15 @@ body.studio-page .guide-poster>strong{font-size:var(--tone-display-size)}
 body.studio-page :is(.guide-kicker, .story-eyebrow, .footer-kicker, .art-caption, .section-label, .maker-mark p, .studio-strip > span:first-child, .kicker) {
   letter-spacing: 0;
 }
+/* T-261213-076: EN 일 때만 보이는 안내(글 본문·기록 모음은 한국어로만 있다). 회사 홈 site.css 의 data-en-only 와 같은 규칙. */
+html:not([lang="en"]) [data-en-only] {
+  display: none;
+}
+.lang-ko-only {
+  margin: 0 0 var(--tone-space-4);
+  padding: var(--tone-space-2) var(--tone-space-3);
+  border-left: 3px solid var(--accent);
+  background: var(--bg-elev);
+  color: var(--fg-mute);
+  font-size: var(--tone-caption-size);
+}

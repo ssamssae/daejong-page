@@ -93,7 +93,8 @@ async function renderCoins() {
     $("coinCards").querySelectorAll(".rm").forEach(b => {
       b.onclick = () => { removeCoin(b.dataset.id); renderCoins(); };
     });
-    $("coinMeta").textContent = `조회 완료 ${new Date().toLocaleString("ko-KR")} · KRW · 자동 갱신 없음`;
+    // T-261213-076: 24시간 표기(「오후」 없이) — EN 전환 사전의 숫자 틀({n})로 바꿀 수 있게.
+    $("coinMeta").textContent = `조회 완료 ${new Date().toLocaleString("ko-KR", { hour12: false })} · KRW · 자동 갱신 없음`;
     loading.style.display = "none";
   } catch (e) {
     console.error(e);

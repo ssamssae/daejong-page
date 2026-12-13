@@ -3,7 +3,7 @@ import ListSearch from '../components/ListSearch.astro';
 import Layout from '../layouts/Layout.astro';
 import '../styles/lab.css';
 ---
-<Layout title="습관 - 강대종" description="강대종과 3노드 작업장 협업에서 굳어진 운영 습관 모음. 자연어 답변, 명령어 복붙 방식, 완료 마킹, KST 시간 표기, 텔레그램 reply 규칙, 멀티 노드 보고와 SoT 메모 쓰기까지 실제 세션 운영 원칙을 정리합니다.">
+<Layout koreanOnly title="습관 - 강대종" description="강대종과 3노드 작업장 협업에서 굳어진 운영 습관 모음. 자연어 답변, 명령어 복붙 방식, 완료 마킹, KST 시간 표기, 텔레그램 reply 규칙, 멀티 노드 보고와 SoT 메모 쓰기까지 실제 세션 운영 원칙을 정리합니다.">
   <Fragment slot="head">
     <!-- OG / Twitter Card (2026-05-25) -->
   <link rel="canonical" href="https://work.kangdaejong.com/habits.html">
@@ -72,7 +72,7 @@ import '../styles/lab.css';
   </style>
   </Fragment>
 
-  <div class="lab-page" style="--page-accent: var(--success)">
+  <div class="lab-page" style="--page-accent: var(--success)" data-i18n-skip>
     <section class="lab-hero">
       <h1 class="logo">습관</h1>
       <p class="tagline">habits · 운영 습관</p>

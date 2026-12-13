@@ -4,7 +4,7 @@ import ListSearch from '../components/ListSearch.astro';
 import Layout from '../layouts/Layout.astro';
 import '../styles/lab.css';
 ---
-<Layout title="AI 용어집 - 강대종" description="73개 AI 영상 인사이트에서 뽑은 AI, Claude, Anthropic 용어를 1인 개발자 시각으로 정리한 용어집. Opus, Sonnet, sub-agent, MCP, 프롬프트 캐시까지 실제 작업 맥락으로 설명합니다.">
+<Layout koreanOnly title="AI 용어집 - 강대종" description="73개 AI 영상 인사이트에서 뽑은 AI, Claude, Anthropic 용어를 1인 개발자 시각으로 정리한 용어집. Opus, Sonnet, sub-agent, MCP, 프롬프트 캐시까지 실제 작업 맥락으로 설명합니다.">
   <Fragment slot="head">
   <link rel="canonical" href="https://work.kangdaejong.com/ai-glossary.html">
 <script type="application/ld+json" is:inline>
@@ -329,7 +329,7 @@ import '../styles/lab.css';
   </style>
   </Fragment>
 
-  <div class="lab-page glossary-page">
+  <div class="lab-page glossary-page" data-i18n-skip>
 
     <section class="glossary-hero" aria-labelledby="page-title">
       <div class="hero-copy">

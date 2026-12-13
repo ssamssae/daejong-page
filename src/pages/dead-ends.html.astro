@@ -70,7 +70,7 @@ const hrefFor = (entry: DeadEndEntry) => noteHref('dead-ends', entry);
 
 const formatMonth = (month: string) => month.replace('-', '.');
 ---
-<Layout title="막다른 길 — 마이너스베타스튜디오" description="강대종과 AI가 시도했다가 접은 일과 다시 연 일의 기록. 접은 이유와 강대종의 말, AI가 한 일, 다시 연 계기까지 남겨 다음 시도에서 같은 길을 피합니다.">
+<Layout koreanOnly title="막다른 길 — 마이너스베타스튜디오" description="강대종과 AI가 시도했다가 접은 일과 다시 연 일의 기록. 접은 이유와 강대종의 말, AI가 한 일, 다시 연 계기까지 남겨 다음 시도에서 같은 길을 피합니다.">
   <Fragment slot="head">
     <link rel="canonical" href="https://work.kangdaejong.com/dead-ends.html" />
     <script type="application/ld+json" is:inline>
@@ -99,7 +99,7 @@ const formatMonth = (month: string) => month.replace('-', '.');
     </script>
   </Fragment>
 
-  <div class="dead-page">
+  <div class="dead-page" data-i18n-skip>
     <section class="dead-hero" aria-labelledby="page-title">
       <div class="hero-copy">
         <p class="eyebrow">막다른 길</p>
