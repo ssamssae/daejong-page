@@ -1427,6 +1427,7 @@
  "제목·날짜 기준": "By title and date",
  "{n}-{n}-{n} 기준": "As of {n}-{n}-{n}",
  "인사이트 · {n}-{n}-{n}": "Insights · {n}-{n}-{n}",
+ "뉴스레터 · {n}-{n}-{n}": "Newsletter · {n}-{n}-{n}",
  "작업일지 · {n}-{n}-{n}": "Work log · {n}-{n}-{n}",
  "공개 범위: 집계와 허용된 공개 제목만 · 원문 로그, 입력 내용, 내부 경로, 기기 정보는 수집하지 않아요.": "Public scope: only counts and allowed public titles. I do not collect raw logs, what you type, internal paths or device information.",
  "더 둘러보기": "Look around more",
