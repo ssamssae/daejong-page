@@ -173,11 +173,25 @@ test('fails when fork guard text remains only in comments', () => {
     '  auto-merge:\n',
     `  auto-merge:\n    # ${FORK_GUARD}\n`,
   );
-  mutated = mutated.replace(
+  mutated = mutated.replaceAll(
     '    if: >-\n      github.event.pull_request.draft == false &&',
     `    if: >-\n      # ${FORK_GUARD}\n      github.event.pull_request.draft == false &&`,
   );
   assert.notEqual(mutated, original);
+  const ifComment = `      # ${FORK_GUARD}`;
+  assert.equal(mutated.split(ifComment).length - 1, 2);
   assert.match(mutated, new RegExp(`# ${FORK_GUARD.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+  assert.throws(() => checkAutoMerge(mutated), /missing fork guard/);
+});
+
+test('fails when fork guard remains only as a trailing comment on both jobs', () => {
+  const original = readWorkflow();
+  const liveGuard = `      ${FORK_GUARD} &&`;
+  const commented = `      true && # ${FORK_GUARD}`;
+  const mutated = original.replaceAll(liveGuard, commented);
+  assert.notEqual(mutated, original);
+  assert.equal(original.split(liveGuard).length - 1, 2);
+  assert.equal(mutated.split(liveGuard).length - 1, 0);
+  assert.equal(mutated.split(commented).length - 1, 2);
   assert.throws(() => checkAutoMerge(mutated), /missing fork guard/);
 });
