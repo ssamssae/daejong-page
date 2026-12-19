@@ -11,11 +11,11 @@ try {
   await page.setViewportSize({width,height:900});
   const res=await page.goto(base+'/products/',{waitUntil:'domcontentloaded'});assert.equal(res.status(),200);
   await page.locator('[data-catalog-controls]:not([hidden])').waitFor();
-  assert.equal(await page.locator('[data-catalog-item]').count(),22);
-  assert.equal(await page.locator('#retired-products li').count(),14);
+  assert.equal(await page.locator('[data-catalog-item]').count(),13);
+  assert.equal(await page.locator('#retired-products li').count(),27);
   for(const item of retired){assert((await page.locator('#retired-products').innerText()).includes(item.name));assert(!(await page.locator('#catalog').innerText()).includes(item.name));}
-  await page.locator('[data-filter=app]').click();assert.equal(await page.locator('[data-catalog-item]:visible').count(),13);
-  await page.locator('[data-filter=saas]').click();assert.equal(await page.locator('[data-catalog-item]:visible').count(),1);
+  await page.locator('[data-filter=app]').click();assert.equal(await page.locator('[data-catalog-item]:visible').count(),2);
+  await page.locator('[data-filter=saas]').click();assert.equal(await page.locator('[data-catalog-item]:visible').count(),3);
   const cheotireum=page.locator('[data-product-id=cheotireum]');assert(await cheotireum.isVisible());
   for(const [label,url] of [['웹에서 시작하기','https://cheotireum.kangdaejong.com/'],['무료 샘플','https://cheotireum.kangdaejong.com/sample-report'],['한자 확인','https://cheotireum.kangdaejong.com/hanja-check']]){
    assert.equal(await cheotireum.getByRole('link',{name:label}).getAttribute('href'),url);
@@ -37,8 +37,8 @@ try {
   assert(history.includes('첫 번째 코드'));assert.equal(await page.locator('meta[property="og:image"]').count(),1);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.goto(base+'/',{waitUntil:'domcontentloaded'});
-  assert.match(await page.locator('.studio-strip').innerText(),/웹 서비스\s+1/);
+  assert.match(await page.locator('.studio-strip').innerText(),/웹 서비스\s+3/);
  }
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({base,active:22,retired:14,widths:[390,1440],filter_search:'pass',timeline:'pass',metadata:'pass',work_summary:'pass',errors},null,2));
+ console.log(JSON.stringify({base,active:13,retired:27,widths:[390,1440],filter_search:'pass',timeline:'pass',metadata:'pass',work_summary:'pass',errors},null,2));
 }finally{await browser.close()}
