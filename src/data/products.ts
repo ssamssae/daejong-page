@@ -6,71 +6,13 @@ import retiredProducts from './retired-products.json';
 //   파생한다(length·버전 파생). 손으로 박은 상수의 스테일 재발방지 — T-260722-012 phase1
 //   근본패턴(스테일=하드코딩 상수에서만 발생)의 잔여 축(제품개수·브릿지버전) 마무리.
 
+// T-261220-028: 회사 목록(kangdaejong-com catalog.json status)에 맞춰 남는 앱만 둔다.
 export const apps = [
   {
-    name: '한줄일기', ...productIcon('hanjul'), status: 'iOS LIVE · Android LIVE',
-    desc: '하루 한 줄, 부담 없는 일기. 53주 감정 히트맵, 로컬 저장, 계정 가입 0 — 거창한 일기 대신 한 줄이면 충분해요.',
-    links: [
-      { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6764308678?pt=128771490&ct=workshop&mt=8' },
-      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.hanjul' },
-    ],
-  },
-  {
-    name: '메모요', ...productIcon('memoyo'), status: 'iOS · Android LIVE',
+    name: '메모요', ...productIcon('memoyo'), status: 'iOS LIVE',
     desc: '생각날 때 바로 적는 메모장.',
     links: [
       { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6762068073?pt=128771490&ct=workshop&mt=8' },
-      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.simple_memo_app' },
-    ],
-  },
-  {
-    name: '나눠요', ...productIcon('dutchpay'), status: 'iOS LIVE · Android LIVE',
-    desc: '모임 비용을 나누고 룰렛·사다리·제비뽑기로 정해요.',
-    links: [
-      { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6762072499?pt=128771490&ct=workshop&mt=8' },
-      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.dutchpay' },
-    ],
-  },
-  {
-    name: '약먹자', ...productIcon('yakmeokja'), status: 'iOS LIVE · Android LIVE',
-    desc: '복약 시간을 놓치지 않게 도와주는 알림 앱. 약 등록 → 알림 시각 설정만으로 매일 챙겨줘요.',
-    links: [
-      { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6762100639?pt=128771490&ct=workshop&mt=8' },
-      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.yakmukja' },
-    ],
-  },
-  {
-    name: '심플 가계부', ...productIcon('gagyebu'), status: 'iOS LIVE · Android LIVE',
-    desc: '하루 지출을 빠르게 적는 미니멀 가계부. 가입 없이 기기 안에서만 기록해요.',
-    links: [
-      { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6769037337?pt=128771490&ct=workshop&mt=8' },
-      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.ssamssae.mini_expense' },
-    ],
-  },
-  {
-    name: '계산기알람', ...productIcon('calcalarm'), status: '모바일 앱',
-    desc: '계산 문제를 풀며 잠에서 깨는 알람 앱.',
-    links: [
-      { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6811111727?pt=128771490&ct=workshop&mt=8' },
-      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.ireonayo' },
-    ],
-  },
-  // T-261129-019: 회사 홈 정본(kangdaejong-com main src/data/home.ts apps)과 같은 이름·한 줄 설명·스토어.
-  //   스토어 공개 = 2026-11-29 iTunes lookup·Google Play 쪽 200 실측. 그림이 없는 앱은 공용 목록의 글자 표식 예외다.
-  {
-    name: '살아있음', ...productIcon('stillhere'), status: 'iOS LIVE · Android LIVE',
-    desc: '최대 5명과 하루 한 번 서로의 안부를 나눠요.',
-    links: [
-      { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6812609143?pt=128771490&ct=workshop&mt=8' },
-      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.stillhere' },
-    ],
-  },
-  {
-    name: '우리 사이', ...productIcon('oursai'), status: 'iOS LIVE · Android LIVE',
-    desc: '사진과 일기, 기념일로 둘만의 일상을 남겨요.',
-    links: [
-      { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6816725770?pt=128771490&ct=workshop&mt=8' },
-      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.woorisai.our_sai' },
     ],
   },
   {
@@ -80,34 +22,6 @@ export const apps = [
       { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6820080312?pt=128771490&ct=workshop&mt=8' },
     ],
   },
-  {
-    name: '할일요', ...productIcon('halilyo'), status: 'Android LIVE',
-    desc: '오늘과 예정, 프로젝트로 할 일을 정리해요.',
-    links: [
-      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.halilyo' },
-    ],
-  },
-  {
-    name: '모여요', ...productIcon('moyeoyo'), status: 'Android LIVE',
-    desc: '모일 장소와 시간을 지도에서 함께 정해요.',
-    links: [
-      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.moyeoyo' },
-    ],
-  },
-  {
-    name: '통역요', ...productIcon('tongyeokyo'), status: 'Android LIVE',
-    desc: '한국어와 영어·중국어·일본어·스페인어·러시아어 대화를 폰 안에서 두 줄 자막으로 보여 줘요.',
-    links: [
-      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.tongyeokyo' },
-    ],
-  },
-  {
-    name: '말해줘', ...productIcon('malhaejwo'), status: 'Android LIVE',
-    desc: '글자로 쓰거나 작게 말하면, 폰 스피커가 크게 대신 말해 줘요.',
-    links: [
-      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.ssamssae.malhaejwo' },
-    ],
-  },
 ];
 
 export const saas = [
@@ -115,15 +29,31 @@ export const saas = [
     id: 'cheotireum',
     name: '첫이름',
     ...productIcon('cheotireum'),
-    // T-261129-029: 앱 결제 = iPhone·Android 1,200원(cheotireum main lib/pricing_constants.dart), 웹 1,000원.
-    status: '작명서 웹 1,000원 · 앱 1,200원',
+    // T-261220-028: 회사 목록 platforms = web. 토스·스토어 주소는 두지 않는다.
+    status: '작명서 웹 1,000원',
     desc: '사주와 부족한 오행, 한자 뜻풀이와 발음·획수를 함께 살펴 가족이 고르는 아기 이름 작명서예요.',
     links: [
       { label: '웹에서 시작하기', url: 'https://cheotireum.kangdaejong.com/' },
       { label: '무료 샘플', url: 'https://cheotireum.kangdaejong.com/sample-report' },
       { label: '한자 확인', url: 'https://cheotireum.kangdaejong.com/hanja-check' },
-      { label: 'App Store', url: 'https://apps.apple.com/kr/app/id6791480413?pt=128771490&ct=workshop&mt=8' },
-      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.daejongkang.cheotireum' },
+    ],
+  },
+  {
+    name: '2027 신년 토정비결',
+    ...productIcon('tojeong'),
+    status: '웹',
+    desc: '띠별 한 줄은 무료, 생일을 넣은 1년 풀이는 1,000원이에요.',
+    links: [
+      { label: '웹에서 시작하기', url: 'https://tojeong.kangdaejong.com/' },
+    ],
+  },
+  {
+    name: '모여요',
+    ...productIcon('moyeoyo'),
+    status: '웹',
+    desc: '모일 장소와 시간을 지도에서 함께 정해요.',
+    links: [
+      { label: '웹에서 시작하기', url: 'https://moyeoyo.kangdaejong.com/' },
     ],
   },
 ];
@@ -215,28 +145,46 @@ export const tools = [
   },
 ];
 
-// T-261129-019: 토스 미니앱·무료 웹 도구 — 회사 홈 정본(kangdaejong-com main src/data/home.ts miniApps·webTools)과
-//   같은 이름·한 줄 설명·주소(2026-11-29 curl 200 실측). 카탈로그 카드가 아니라 제품 쪽 아래 칸으로 그린다:
-//   메모요·한줄일기·모여요·첫이름은 이미 카탈로그 카드가 있고(제품 하나 = 카드 하나, verify-product-icons),
-//   웹 도구는 공용 제품 목록(catalog.json)에 없다. 주소 칸 이름이 url 이 아니라 href 인 것도 그래서다
-//   — 뉴스레터 링크 허용 목록(nl-product-links)은 카탈로그 카드 링크만 담는다.
+// T-261220-028: 토스 미니앱은 회사 목록 live 인 「문 연 약국」만 둔다.
+//   첫이름·토정·모여요는 웹 주소로 카탈로그 카드에 두고, 내린 미니앱은 retired-products.json 으로 옮긴다.
+//   주소 칸 이름이 url 이 아니라 href 인 것은 뉴스레터 링크 허용 목록(nl-product-links)이 카탈로그 카드 링크만 담기 때문이다.
 export const miniApps = [
-  { ...productIcon('tojeong'), name: '천원 토정비결', desc: '2027 정미년 한 해 풀이.', href: 'https://tossminiapp.com/d/cheonwon-tojeong' },
-  { ...productIcon('cheotireum'), name: '첫이름', desc: '사주와 한자로 고른 아기 이름.', href: 'https://tossminiapp.com/d/cheotireum' },
-  { ...productIcon('memoyo'), name: '메모요', desc: '빠르게 적고 쉽게 정리하는 메모장.', href: 'https://tossminiapp.com/d/memoyo' },
-  { ...productIcon('hanjul'), name: '한줄일기', desc: '하루 한 줄과 기분을 남겨요.', href: 'https://tossminiapp.com/d/hanjul' },
-  { ...productIcon('marriage-benefit'), name: '우리 결혼 지원금', desc: '우리 동네 결혼 축하금 모아 보기.', href: 'https://tossminiapp.com/d/woori-gyeolhon-jiwon' },
-  { ...productIcon('baby-benefit'), name: '우리 아기 지원금', desc: '우리 동네 출산 지원금 한눈에 보기.', href: 'https://tossminiapp.com/d/woori-agi-jiwon' },
-  { ...productIcon('geulbang'), name: '글방', desc: '필요한 글을 골라 받아요.', href: 'https://tossminiapp.com/d/geulbang' },
-  { ...productIcon('moyeoyo'), name: '모여요', desc: '모일 곳과 시간을 같이 정해요.', href: 'https://tossminiapp.com/d/ssot-seongji' },
+  { ...productIcon('yakguk'), name: '문 연 약국', desc: '사는 곳을 고르면 지금·일요일·밤에 여는 약국이 나와요.', href: 'https://tossminiapp.com/d/mun-yeon-yakguk' },
 ];
 
 export const webTools = [
   { id: 'yeonmal', name: '연말정산 미리 계산기 2026', desc: '연봉과 올해 쓴 돈을 넣으면 2027년 1월 연말정산 환급·추가 납부를 미리 계산해요.', href: 'https://yeonmal.kangdaejong.com/?src=kdj-tools' },
+  { id: 'toejik', name: '퇴직금 계산기 2026', desc: '입사일과 최근 3개월 세전 월급을 넣으면 예상 퇴직금을 계산해요.', href: 'https://toejik.kangdaejong.com/?src=kdj-tools' },
   { id: 'calendar', name: '2027 달력 만들기', desc: '공휴일·대체공휴일·음력을 넣은 2027년 달력을 A4·탁상 크기 그림이나 PDF로 받아 인쇄해요.', href: 'https://calendar.kangdaejong.com/?src=kdj-tools' },
   { id: 'jibang', name: '지방 만들기', desc: '관계와 본관·성씨만 고르면 제사·차례에 쓰는 지방을 실제 크기 PDF로 만들어요.', href: 'https://jibang.kangdaejong.com/?src=kdj-tools' },
   { id: 'docbox', name: '신분증 가리개', desc: '신분증·등본 사진의 주민번호 뒷자리를 가리고 「제출용」 표시를 넣어 저장해요.', href: 'https://docbox.kangdaejong.com/?src=kdj-tools' },
   { id: 'talkyear', name: '우리 방 결산', desc: '카톡 대화 파일을 넣으면 사람별 말 수·자주 쓴 말·시간대를 보여 주고 올해 결산 카드를 만들어요.', href: 'https://talkyear.kangdaejong.com/?src=kdj-tools' },
+  { id: 'alba', name: '알바 급여 계산기', desc: '시급제 알바의 근태·주휴수당·세금 3.3%를 넣어 급여를 계산해요. 데이터는 이 브라우저에만 남아요.', href: 'https://kangdaejong.com/alba/?src=kdj-tools' },
+];
+
+// T-261220-028: 카탈로그에서는 내렸지만 지난 뉴스레터 본문의 스토어 링크 hop 은 유지한다.
+export const newsletterRetiredLinks = [
+  { url: 'https://apps.apple.com/kr/app/id6764308678?pt=128771490&ct=workshop&mt=8' },
+  { url: 'https://play.google.com/store/apps/details?id=com.daejongkang.hanjul' },
+  { url: 'https://play.google.com/store/apps/details?id=com.daejongkang.simple_memo_app' },
+  { url: 'https://apps.apple.com/kr/app/id6762072499?pt=128771490&ct=workshop&mt=8' },
+  { url: 'https://play.google.com/store/apps/details?id=com.daejongkang.dutchpay' },
+  { url: 'https://apps.apple.com/kr/app/id6762100639?pt=128771490&ct=workshop&mt=8' },
+  { url: 'https://play.google.com/store/apps/details?id=com.daejongkang.yakmukja' },
+  { url: 'https://apps.apple.com/kr/app/id6769037337?pt=128771490&ct=workshop&mt=8' },
+  { url: 'https://play.google.com/store/apps/details?id=com.ssamssae.mini_expense' },
+  { url: 'https://apps.apple.com/kr/app/id6811111727?pt=128771490&ct=workshop&mt=8' },
+  { url: 'https://play.google.com/store/apps/details?id=com.daejongkang.ireonayo' },
+  { url: 'https://apps.apple.com/kr/app/id6812609143?pt=128771490&ct=workshop&mt=8' },
+  { url: 'https://play.google.com/store/apps/details?id=com.daejongkang.stillhere' },
+  { url: 'https://apps.apple.com/kr/app/id6816725770?pt=128771490&ct=workshop&mt=8' },
+  { url: 'https://play.google.com/store/apps/details?id=com.woorisai.our_sai' },
+  { url: 'https://play.google.com/store/apps/details?id=com.daejongkang.halilyo' },
+  { url: 'https://play.google.com/store/apps/details?id=com.daejongkang.moyeoyo' },
+  { url: 'https://play.google.com/store/apps/details?id=com.daejongkang.tongyeokyo' },
+  { url: 'https://play.google.com/store/apps/details?id=com.ssamssae.malhaejwo' },
+  { url: 'https://apps.apple.com/kr/app/id6791480413?pt=128771490&ct=workshop&mt=8' },
+  { url: 'https://play.google.com/store/apps/details?id=com.daejongkang.cheotireum' },
 ];
 
 export const ebooks = [];

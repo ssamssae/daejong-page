@@ -66,6 +66,8 @@ export const CHROME_EXTENSIONS = {
 
 export const HOST_SLUGS = {
   'cheotireum.kangdaejong.com': 'cheotireum',
+  'tojeong.kangdaejong.com': 'tojeong',
+  'moyeoyo.kangdaejong.com': 'moyeoyo',
   'hanjang.kangdaejong.com': 'hanjang',
   'taekil.kangdaejong.com': 'taekil',
   'babmeokja.kangdaejong.com': 'babmeokja',

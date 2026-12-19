@@ -71,7 +71,7 @@ if (!landingScripts.includes('click_pending') || !landingScripts.includes('ackno
   process.exit(1);
 }
 
-if (!productsHtml.includes('https://apps.apple.com/kr/app/id6764308678')) {
+if (!productsHtml.includes('https://apps.apple.com/kr/app/id6762068073')) {
   console.error('nl instrument verification failed: products page store URL changed');
   process.exit(1);
 }
