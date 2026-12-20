@@ -1,4 +1,4 @@
-import { apps, ebooks, saas, tools } from '../data/products';
+import { apps, ebooks, newsletterRetiredLinks, saas, tools } from '../data/products';
 import { buildAllowlist, hopPath, lookupHop, matchHref, SOURCES } from './nl-allowlist.mjs';
 
 function allProductUrls(): string[] {
@@ -10,6 +10,7 @@ function allProductUrls(): string[] {
       }
     }
   }
+  for (const link of newsletterRetiredLinks) urls.push(link.url);
   return urls;
 }
 

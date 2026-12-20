@@ -22,3 +22,10 @@ test('month-only archive dates count in the archive without inventing a publicat
  const a=buildPublicActivity({insights:[entry('monthly','2026-09'),entry('future','2026-10')]},new Date('2026-09-22T10:00:00Z'));
  assert.equal(a.totals.insights,1);assert.equal(a.totals.last_7_days,0);assert.equal(a.totals.last_30_days,0);assert.equal(a.recent[0].date,'2026-09');
 });
+
+test('every activity label shown on the homepage has an English entry (T-261215-203)',()=>{
+ const dict=JSON.parse(readFileSync(new URL('../src/data/i18n-en.json',import.meta.url),'utf8'));
+ const a=buildPublicActivity({worklog:[entry('w','2026-09-22')],newsletter:[entry('n','2026-09-22')],insights:[entry('i','2026-09-22')]},new Date('2026-09-22T10:00:00Z'));
+ assert.equal(a.recent.length,3);
+ for(const {label,date} of a.recent){const key=`${label} · ${date}`.replace(/\d+/g,'{n}');assert(Object.hasOwn(dict,key),key);}
+});

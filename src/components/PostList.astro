@@ -19,7 +19,7 @@ const { posts, base } = Astro.props as { posts: Post[]; base: string };
             <span class="ep" aria-hidden={epMatch ? undefined : "true"}>
               {epMatch ? `Ep.${epMatch[1]}` : ""}
             </span>
-            <span class="title">{p.data.title}</span>
+            <span class="title" data-i18n-skip>{p.data.title}</span>
           </a>
         </li>
       );

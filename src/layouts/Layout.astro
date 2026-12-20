@@ -7,7 +7,8 @@ import SiteSearch from "../components/SiteSearch.astro";
 import PageDirectory from "../components/PageDirectory.astro";
 import Footer from "../components/Footer.astro";
 import { SHARED_OG_IMAGE } from "../lib/brand-tokens.mjs";
-const { title, description, bodyClass = "", image } = Astro.props;
+// T-261213-076: koreanOnly = 본문이 기록 모음이라 번역하지 않는 쪽(EN 일 때 「Korean only」 한 줄을 보인다).
+const { title, description, bodyClass = "", image, koreanOnly = false } = Astro.props;
 // T-261010-061: articles pass their own /og/... image; every other page keeps the shared one.
 const shareImage = image
   ? new URL(image, "https://work.kangdaejong.com").href
@@ -68,9 +69,11 @@ const notebook =
       tabindex="-1"
     >
       <SiteSearch />
+      {koreanOnly && <p class="lang-ko-only" data-en-only>This page is a record kept in Korean only. Menus and guides are in English.</p>}
       <slot />
       <PageDirectory />
     </main>
     <Footer />
+    <script>import "../scripts/lang-toggle-site.js";</script>
   </body>
 </html>

@@ -66,7 +66,7 @@ const badgeClass = (kind: 'severity' | 'recurrence', level?: string | null) => {
 };
 ---
 
-<Layout
+<Layout koreanOnly
   title="이슈 — 마이너스베타스튜디오"
   description="발생했다가 해결한 이슈와 혼선의 포스트모템 목록. 증상, 원인, 조치, 예방을 날짜별로 추적합니다."
 >
@@ -74,7 +74,7 @@ const badgeClass = (kind: 'severity' | 'recurrence', level?: string | null) => {
     <link rel="canonical" href="https://work.kangdaejong.com/issues.html" />
   </Fragment>
 
-  <article class="issues-page">
+  <article class="issues-page" data-i18n-skip>
     <section class="issues-hero" aria-labelledby="page-title">
       <div class="hero-copy">
         <p class="eyebrow">사고 기록장</p>

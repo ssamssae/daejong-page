@@ -35,11 +35,11 @@ const context = label === '인사이트'
   <a class="back" href={base}>← {label} 목록</a>
   <article>
     <header class="reading-header">
-      <p class="eyebrow">작업장 / {label}</p><h1
+      <p class="eyebrow">작업장 / {label}</p><h1 data-i18n-skip
         data-pagefind-body={searchable ? "" : undefined}
         data-pagefind-meta={searchable ? "title" : undefined}>{title}</h1>{
         summary && (
-          <p class="reading-summary" data-pagefind-body={searchable ? "" : undefined}>{summary}</p>
+          <p class="reading-summary" data-i18n-skip data-pagefind-body={searchable ? "" : undefined}>{summary}</p>
         )
       }<div class="reading-meta">
         <time datetime={date}>{date}</time>{
@@ -51,6 +51,7 @@ const context = label === '인사이트'
         }<span>강대종 · 마이너스베타스튜디오</span>
       </div>
     </header>
+    <p class="lang-ko-only" data-en-only>This post is available in Korean only.</p>
     <aside class="reading-context"><p>{context}</p>{sourceHref && <a href={sourceHref}>기록 원문 보기 ↗</a>}</aside>
     <div class="reading-layout">
       {
@@ -58,7 +59,7 @@ const context = label === '인사이트'
           <aside class="reading-toc" aria-label="목차">
             <>
               <p>이 글의 목차</p>
-              <ol>
+              <ol data-i18n-skip>
                 {sections.map(
                   (heading: { slug: string; text: string }, index: number) => (
                     <li>
@@ -73,12 +74,12 @@ const context = label === '인사이트'
             </>
           </aside>
         )
-      }<div class="prose" data-pagefind-body={searchable ? "" : undefined}><slot /></div>
+      }<div class="prose" data-i18n-skip data-pagefind-body={searchable ? "" : undefined}><slot /></div>
     </div>
   </article>
   {(newer || older) && <nav class="reading-neighbors" aria-label="앞뒤 기록">
-    {newer && <a href={newer.href}><small>← 더 최근 기록</small><strong>{newer.title}</strong></a>}
-    {older && <a href={older.href}><small>이전 기록 →</small><strong>{older.title}</strong></a>}
+    {newer && <a href={newer.href}><small>← 더 최근 기록</small><strong data-i18n-skip>{newer.title}</strong></a>}
+    {older && <a href={older.href}><small>이전 기록 →</small><strong data-i18n-skip>{older.title}</strong></a>}
   </nav>}
   <div class="reading-end">
     <span>기록은 다음 시작이 돼요.</span><a href={base}>{label} 더 읽기 ↗</a
@@ -86,6 +87,8 @@ const context = label === '인사이트'
   </div>
 </div>
 <style>
+  /* T-261213-076: EN 일 때만 보이는 「Korean only」 안내 — 아래 글 머리열(.reading-context)과 같은 폭·같은 오른쪽 정렬 */
+  .lang-ko-only { max-width:900px; /* tone:fixed: 글 머리열 편집 폭(.reading-context 와 같음) */ margin-left:auto; }
   .reading-context { max-width:900px; /* tone:fixed: 글 머리열 편집 폭(본문보다 넓음) */ margin:0 0 var(--tone-space-5) auto; padding:var(--tone-space-3) var(--tone-space-4); background:var(--bg-elev); border-left:3px solid var(--accent); font-size:var(--tone-label-size); line-height:1.8; }
   .reading-context a { display:inline-block; margin-top:var(--tone-space-1); }
   .reading-neighbors { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:var(--tone-space-3); margin-top:var(--tone-space-6); }
