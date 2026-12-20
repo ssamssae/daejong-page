@@ -22,17 +22,18 @@ class ProductOffboarding(unittest.TestCase):
     def test_only_current_products_have_purchase_links(self):
         page = Page(ROOT / 'dist/products/index.html')
         cards = [a for _, a in page.tags if 'data-catalog-item' in a]
-        # T-261129-019: 앱 13(살아있음·우리 사이·노래찾기·할일요·모여요·통역요·말해줘 추가) + 웹 서비스 1 + 공개 도구 8(쉬운 글 검사기 추가, Jarvis Mac 종료)
-        self.assertEqual(len(cards), 22)
+        # T-261220-028: 앱 2(메모요·노래찾기) + 웹 서비스 3(첫이름·토정·모여요) + 공개 도구 8
+        self.assertEqual(len(cards), 13)
         kinds = [card['data-kind'] for card in cards]
-        self.assertEqual((kinds.count('app'), kinds.count('saas'), kinds.count('tool')), (13, 1, 8))
+        self.assertEqual((kinds.count('app'), kinds.count('saas'), kinds.count('tool')), (2, 3, 8))
         retired = json.loads((ROOT / 'src/data/retired-products.json').read_text())
-        self.assertEqual(len(retired), 14)  # T-261129-019: Jarvis Mac 종료(11/03 오프보딩) · T-261129-035: 한장상호 종료(11/29)
+        self.assertEqual(len(retired), 27)  # T-261220-028: 내린 앱·미니앱 13개를 종료 목록에 더함
         self.assertIn('Jarvis Mac', [item['name'] for item in retired])
         sangho = [item for item in retired if item['name'].startswith('한장상호')]
         self.assertEqual([(item['kind'], item['status'], item['date']) for item in sangho], [('saas', '서비스 종료', '2026-11-29')])
         search = ' '.join(card['data-search'] for card in cards)
-        self.assertIn('나눠요', search)
+        self.assertIn('메모요', search)
+        self.assertNotIn('나눠요', search)
         for stale in ['더치페이 계산기', '다크 테마']:
             self.assertNotIn(stale, search)
         self.assertNotIn('첫이름 — AI 사주 작명', [item['name'] for item in retired])
@@ -58,18 +59,20 @@ class ProductOffboarding(unittest.TestCase):
             self.assertFalse(any(obsolete in url for url in urls), obsolete)
 
     def test_miniapps_and_web_tools_match_company_home(self):
-        # T-261129-019: 회사 홈 정본(kangdaejong-com src/data/home.ts)의 토스 미니앱 8개·무료 웹 도구 5곳.
+        # T-261220-028: 회사 목록 live — 토스 미니앱은 문 연 약국 1개, 무료 웹 도구 7곳.
         page = Page(ROOT / 'dist/products/index.html')
         miniapps = re.search(r'<section\b[^>]*id="toss-miniapps"[\s\S]*?</section>', page.source).group()
-        self.assertEqual(len(re.findall(r'href="https://tossminiapp\.com/d/[a-z-]+"', miniapps)), 8)
+        self.assertEqual(len(re.findall(r'href="https://tossminiapp\.com/d/[a-z0-9-]+"', miniapps)), 1)
+        self.assertIn('href="https://tossminiapp.com/d/mun-yeon-yakguk"', miniapps)
         self.assertNotIn('data-catalog-item', miniapps)
         tools = re.search(r'<section\b[^>]*id="web-tools"[\s\S]*?</section>', page.source).group()
-        for host in ['yeonmal', 'calendar', 'jibang', 'docbox', 'talkyear']:
+        for host in ['yeonmal', 'toejik', 'calendar', 'jibang', 'docbox', 'talkyear']:
             self.assertIn(f'href="https://{host}.kangdaejong.com/?src=kdj-tools"', tools)
+        self.assertIn('href="https://kangdaejong.com/alba/?src=kdj-tools"', tools)
 
     def test_work_summary_counts_the_restored_web_service(self):
         page = Page(ROOT / 'dist/work/index.html')
-        self.assertRegex(page.source, r'웹 서비스\s*<b\b[^>]*>1</b>')
+        self.assertRegex(page.source, r'웹 서비스\s*<b\b[^>]*>3</b>')
         products = Page(ROOT / 'dist/work/products/index.html')
         self.assertTrue(any(a.get('data-product-id') == 'cheotireum' and a.get('data-kind') == 'saas'
                             for _, a in products.tags))

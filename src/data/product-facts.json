@@ -15,7 +15,7 @@
   },
   "메모요": {
     "price": "무료 다운로드 · 광고 제거 유료",
-    "platform": "iOS · Android",
+    "platform": "iOS",
     "account": "가입 없이 사용",
     "source": "https://apps.apple.com/kr/app/id6762068073",
     "checkedAt": "2026-09-22"
@@ -203,11 +203,18 @@
     "checkedAt": "2026-11-29"
   },
   "모여요": {
-    "price": "무료 다운로드",
-    "platform": "Android",
+    "price": "무료",
+    "platform": "웹",
     "account": "보기는 로그인 없이 · 참여는 카카오 로그인",
-    "source": "https://kangdaejong.com/work/privacy-moyeoyo.html",
-    "checkedAt": "2026-11-29"
+    "source": "https://moyeoyo.kangdaejong.com/",
+    "checkedAt": "2026-12-19"
+  },
+  "2027 신년 토정비결": {
+    "price": "띠별 한 줄 무료 · 1년 풀이 1,000원",
+    "platform": "웹",
+    "account": "가입 없이 사용",
+    "source": "https://tojeong.kangdaejong.com/",
+    "checkedAt": "2026-12-19"
   },
   "통역요": {
     "price": "무료 다운로드",
