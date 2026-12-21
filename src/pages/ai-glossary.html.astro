@@ -344,7 +344,7 @@ import '../styles/lab.css';
         <dl class="hero-stats" aria-label="AI 용어집 요약">
           <div>
             <dt>누적 용어</dt>
-            <dd><!--AUTO-HERO-TERMS-START-->1292<!--AUTO-HERO-TERMS-END--><span class="unit">개</span></dd>
+            <dd><!--AUTO-HERO-TERMS-START-->1300<!--AUTO-HERO-TERMS-END--><span class="unit">개</span></dd>
           </div>
           <div>
             <dt>카테고리</dt>
@@ -2738,7 +2738,7 @@ import '../styles/lab.css';
     <div class="term">
       <h3>샌드박스</h3>
       <p>Claude Code에 들어 있는 오픈소스 격리 환경. 사람이 고리 밖에 있는 루프에서 같이 쓰라고 한다.</p>
-      <span class="src">영상: 2026-09-25-printing-press-agent-loops-boris.md, 2026-11-19-claude-code-lydia-internal-usage-mindung.md</span>
+      <span class="src">영상: 2026-09-25-printing-press-agent-loops-boris.md, 2026-11-19-claude-code-lydia-internal-usage-mindung.md, 2026-12-21-anthropic-ai-software-development-techbridge.md</span>
     </div>
 
     <div class="term">
@@ -3021,6 +3021,18 @@ import '../styles/lab.css';
       <h3>분류기(classifier)</h3>
       <p>AI의 입력·출력을 보고 위험한 요청을 가려내는 장치. 앤트로픽은 생물무기 연구는 막고 좋은 생물학 연구는 통과시키도록 쓴다.</p>
       <span class="src">영상: 2026-12-19-next-year-10x-jack-clark-techty.md</span>
+    </div>
+
+    <div class="term">
+      <h3>섀도 모드(Shadow mode)</h3>
+      <p>새 AI 리뷰어가 실제 코드를 보고 판단하되 그 판단이 작업 흐름에 반영되지 않게 하는 시험 운영 방식.</p>
+      <span class="src">영상: 2026-12-21-anthropic-ai-software-development-techbridge.md</span>
+    </div>
+
+    <div class="term">
+      <h3>스킬(Skills)</h3>
+      <p>반복해서 주는 지시를 묶어 Claude가 꺼내 쓰게 한 묶음.</p>
+      <span class="src">영상: 2026-12-21-anthropic-ai-software-development-techbridge.md</span>
     </div>
 
     <div class="term">
@@ -5816,6 +5828,24 @@ import '../styles/lab.css';
     </div>
 
     <div class="term">
+      <h3>병목(Bottleneck)</h3>
+      <p>일이 막혀 쌓이는 구간. 다른 단계를 빠르게 해도 이 구간이 안 풀리면 전체 속도가 안 오른다.</p>
+      <span class="src">영상: 2026-12-21-anthropic-ai-software-development-techbridge.md</span>
+    </div>
+
+    <div class="term">
+      <h3>중앙값(Median) 리드 타임</h3>
+      <p>요청 등록부터 배포까지 걸린 시간을 짧은 것부터 줄 세웠을 때 가운데 값. 튀는 값에 덜 흔들린다.</p>
+      <span class="src">영상: 2026-12-21-anthropic-ai-software-development-techbridge.md</span>
+    </div>
+
+    <div class="term">
+      <h3>PR(풀 리퀘스트)</h3>
+      <p>고친 코드를 동료에게 검토받고 원래 코드에 합쳐 달라고 올리는 요청.</p>
+      <span class="src">영상: 2026-12-21-anthropic-ai-software-development-techbridge.md</span>
+    </div>
+
+    <div class="term">
       <h3>도그푸딩(Dogfooding)</h3>
       <p>회사 직원이 자기 회사 제품을 가장 먼저, 가장 많이 써 보는 문화.</p>
       <span class="src">영상: 2026-12-21-lauren-tan-skills-eval-delete-agentos.md</span>
@@ -6319,6 +6349,18 @@ import '../styles/lab.css';
       <h3>화이트칼라 일자리</h3>
       <p>사무실에서 하는 지식 노동 일자리. AI로 큰 압박을 받을 수 있다고 언급됐다.</p>
       <span class="src">영상: 2026-12-19-next-year-10x-jack-clark-techty.md</span>
+    </div>
+
+    <div class="term">
+      <h3>코드 오너</h3>
+      <p>특정 코드 영역의 PR 승인 책임을 진 사람.</p>
+      <span class="src">영상: 2026-12-21-anthropic-ai-software-development-techbridge.md</span>
+    </div>
+
+    <div class="term">
+      <h3>릴리스 매니저</h3>
+      <p>배포 최종 GO를 내리는 담당자. 그 전까지 배포 명령을 막아 둘 수 있다.</p>
+      <span class="src">영상: 2026-12-21-anthropic-ai-software-development-techbridge.md</span>
     </div>
 
     <h2>빌링 · 운영</h2>
@@ -6885,6 +6927,12 @@ import '../styles/lab.css';
       <h3>빠른 모드 (fast mode)</h3>
       <p>비싼 요금제에서 더 빨리 돌지만 사용량을 훨씬 빨리 쓰는 실행 모드.</p>
       <span class="src">영상: 2026-12-18-skydive-joyride-android-cli-jm.md</span>
+    </div>
+
+    <div class="term">
+      <h3>롤백 비율</h3>
+      <p>머지된 PR 가운데 문제가 생겨 되돌려야 했던 비율. 속도를 올리면서 품질이 떨어지지 않았는지 보는 지표다.</p>
+      <span class="src">영상: 2026-12-21-anthropic-ai-software-development-techbridge.md</span>
     </div>
 
     <h2>기타</h2>
