@@ -17,6 +17,24 @@ export const OUR_APP_IDS = [
   '6811111727',
 ];
 
+// T-261222-098: 12/20 에 스토어 앱을 모두 내렸다. 아래 앱과 위 OUR_APP_IDS 는 스토어에서 「없는 페이지」다.
+//   다시 파는 앱이 생기면 그 번호·패키지를 이 두 목록에서 뺀다(rehype-retired-store-links.mjs 가 읽는다).
+export const RETIRED_PLAY_PACKAGES = [
+  'com.daejongkang.cheotireum',
+  'com.daejongkang.dutchpay',
+  'com.daejongkang.halilyo',
+  'com.daejongkang.hanjul',
+  'com.daejongkang.ireonayo',
+  'com.daejongkang.moyeoyo',
+  'com.daejongkang.simple_memo_app',
+  'com.daejongkang.stillhere',
+  'com.daejongkang.tongyeokyo',
+  'com.daejongkang.yakmukja',
+  'com.ssamssae.malhaejwo',
+  'com.ssamssae.mini_expense',
+  'com.woorisai.our_sai',
+];
+
 export const CAMPAIGN = { pt: '128771490', ct: 'workshop', mt: '8' };
 
 const OUR_IDS = new Set(OUR_APP_IDS);
