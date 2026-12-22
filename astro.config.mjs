@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import remarkDropTitle from './src/lib/remark-drop-title.mjs';
 import remarkNoteLinks from './src/lib/remark-note-links.mjs';
 import rehypeGlossaryTips from './src/lib/rehype-glossary-tips.mjs';
 import rehypeAppStoreCampaign from './src/lib/rehype-appstore-campaign.mjs';
@@ -19,7 +20,7 @@ export default defineConfig({
   site: 'https://work.kangdaejong.com',
   output: 'static',
   // T-261025-009: 인사이트·작업일지 본문의 사전 용어에 한 줄 풀이 툴팁(src/lib/rehype-glossary-tips.mjs, 모양·동작은 TermTips.astro).
-  markdown: { remarkPlugins: [['remark-gfm', { singleTilde: false }], remarkNoteLinks], rehypePlugins: [rehypeGlossaryTips, rehypeAppStoreCampaign] },
+  markdown: { remarkPlugins: [['remark-gfm', { singleTilde: false }], remarkDropTitle, remarkNoteLinks], rehypePlugins: [rehypeGlossaryTips, rehypeAppStoreCampaign] },
   integrations: [
     sitemap({
       filter: (page) => !NOINDEX_PATHNAMES.includes(new URL(page).pathname),
