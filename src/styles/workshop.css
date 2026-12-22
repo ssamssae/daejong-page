@@ -263,3 +263,6 @@ html:not([lang="en"]) [data-en-only] {
   color: var(--fg-mute);
   font-size: var(--tone-caption-size);
 }
+
+/* T-261222-102: 글 링크 색이 이겨서 검은 바탕에 검은 글자였다 — 키보드로 가도 안 보였다. */
+body a.skip-link, body a.skip-link:hover { color: var(--bg); }

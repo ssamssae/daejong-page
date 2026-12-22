@@ -3,7 +3,6 @@ import Layout from "../layouts/Layout.astro";
 import PostList from "../components/PostList.astro";
 import ActivityCard from "../components/ActivityCard.astro";
 import { getCollection } from "astro:content";
-import { apps, saas, tools, ebooks } from "../data/products";
 
 const sortedWorklog = (await getCollection("worklog")).sort(
   (a, b) =>
@@ -27,9 +26,7 @@ const recentNewsletter = allNewsletter.slice(0, 4);
 const allInsights = (await getCollection("insights")).sort((a, b) =>
   b.data.date.localeCompare(a.data.date),
 );
-const recentInsights = allInsights.slice(0, 4);
 
-const total = apps.length + tools.length + saas.length + ebooks.length;
 const spaces = [
   {
     href: "/worklog/",
@@ -76,13 +73,6 @@ const spaces = [
       <a class="workbench-note mb-card" href={`/newsletter/${recentNewsletter[0].id}/`}><span>가장 최근의 이야기 · {recentNewsletter[0].data.date}</span><strong data-i18n-skip>{recentNewsletter[0].data.title}</strong><p data-i18n-skip>{recentNewsletter[0].data.summary}</p><b class="mb-link">과정 읽기 ↗</b></a>
     </div>
   </section>
-  <div class="studio-strip">
-    <span>마이너스베타스튜디오</span><span>모바일 앱 <b>{apps.length}</b></span
-    ><span>웹 서비스 <b>{saas.length}</b></span><span
-      >공개 도구 <b>{tools.length}</b></span
-    ><span>전자책 <b>{ebooks.length}</b></span>
-  </div>
-  <aside class="workshop-purpose"><p>쓸 제품을 찾고 계신가요? 제품 목록에서 기능과 실제 화면을 살펴보세요.</p><a class="mb-link" href="/products/">모든 제품 보기 ↗</a><a class="mb-link" href="https://founder.kangdaejong.com/">만드는 사람 소개 ↗</a></aside>
   <section class="writing-section" aria-labelledby="writing-title">
     <div class="section-head">
       <div>
@@ -185,60 +175,6 @@ const spaces = [
     .workbench-note > p {
       word-break: keep-all;
     }
-    .workshop-purpose {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--tone-space-2) var(--tone-space-4);
-      padding: var(--tone-space-4) 0 var(--tone-space-6);
-      font-size: var(--tone-label-size);
-      line-height: var(--tone-label-line);
-    }
-    .workshop-purpose p {
-      flex: 1 1 100%;
-    }
-    .jarvis-highlight {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--tone-space-4);
-      margin: 0 0 var(--tone-section-gap);
-      border-left: 4px solid var(--accent-2);
-      text-decoration: none;
-    }
-    .jarvis-highlight span {
-      display: block;
-      color: var(--accent-2);
-    }
-    .jarvis-highlight h2 {
-      margin: var(--tone-space-1) 0;
-    }
-    .jarvis-highlight p {
-      font-size: var(--tone-label-size);
-      line-height: var(--tone-label-line);
-      max-width: 64ch;
-    }
-    .jarvis-highlight > strong {
-      white-space: nowrap;
-    }
-    .studio-strip {
-      display: flex;
-      gap: var(--tone-space-4);
-      justify-content: space-between;
-      align-items: center;
-      border-block: 1px solid var(--border);
-      padding: var(--tone-space-4) 0;
-      margin-bottom: var(--tone-section-gap);
-      font-size: var(--tone-caption-size);
-      color: var(--fg-dim);
-    }
-    .studio-strip > span:first-child {
-      font: var(--tone-weight-bold) var(--tone-caption-size) / var(--tone-caption-line) var(--tone-font);
-    }
-    .studio-strip b {
-      font-weight: var(--tone-weight-bold);
-      color: var(--fg);
-      margin-left: var(--tone-space-1);
-    }
     .writing-section {
       margin-bottom: var(--tone-section-gap);
     }
@@ -314,9 +250,6 @@ const spaces = [
       .home-hero {
         gap: var(--tone-space-5);
       }
-      .studio-strip {
-        gap: var(--tone-space-3);
-      }
       .recent-writing {
         gap: var(--tone-space-5);
       }
@@ -326,23 +259,10 @@ const spaces = [
         grid-template-columns: 1fr;
         gap: var(--tone-space-6);
       }
-      .jarvis-highlight {
-        align-items: flex-start;
-        flex-direction: column;
-      }
       .home-art {
         max-width: var(--tone-flow-max);
         width: 100%;
         margin: auto;
-      }
-      .studio-strip {
-        flex-wrap: wrap;
-        justify-content: start;
-        gap: var(--tone-space-2) var(--tone-space-4);
-        margin-bottom: var(--tone-space-6);
-      }
-      .studio-strip > span:first-child {
-        width: 100%;
       }
       .spaces,
       .recent-writing,

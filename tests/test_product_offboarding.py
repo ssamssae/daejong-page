@@ -72,7 +72,8 @@ class ProductOffboarding(unittest.TestCase):
 
     def test_work_summary_counts_the_restored_web_service(self):
         page = Page(ROOT / 'dist/work/index.html')
-        self.assertRegex(page.source, r'웹 서비스\s*<b\b[^>]*>3</b>')
+        # T-261222-102: 첫 화면의 제품 숫자 줄은 회사 홈과 겹치고 자주 낡아(모바일 앱 2·전자책 0) 뺐다. 다시 생기지 않게 본다.
+        self.assertNotIn('studio-strip', page.source)
         products = Page(ROOT / 'dist/work/products/index.html')
         self.assertTrue(any(a.get('data-product-id') == 'cheotireum' and a.get('data-kind') == 'saas'
                             for _, a in products.tags))

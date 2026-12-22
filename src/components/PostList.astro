@@ -1,8 +1,10 @@
 ---
+import { headline } from "../lib/post-headline.mjs";
 // 작업일지/뉴스레터/인사이트 공통 목록 렌더. base 는 컬렉션 라우트 prefix.
 interface Post {
   id: string;
-  data: { title: string; date: string; version?: string };
+  body?: string;
+  data: { title: string; date: string; version?: string; summary?: string; milestone?: string };
 }
 const { posts, base } = Astro.props as { posts: Post[]; base: string };
 ---
@@ -19,7 +21,7 @@ const { posts, base } = Astro.props as { posts: Post[]; base: string };
             <span class="ep" aria-hidden={epMatch ? undefined : "true"}>
               {epMatch ? `Ep.${epMatch[1]}` : ""}
             </span>
-            <span class="title" data-i18n-skip>{p.data.title}</span>
+            <span class="title" data-i18n-skip>{headline(p)}</span>
           </a>
         </li>
       );
