@@ -1,3 +1,4 @@
+import { headline } from './post-headline.mjs';
 // Build only from published collection metadata; never consume operational logs.
 export function buildPublicActivity(collections, now = new Date()) {
   const asOf = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
@@ -11,7 +12,7 @@ export function buildPublicActivity(collections, now = new Date()) {
     for (const entry of eligible) {
       if (kind === 'worklog' && dates.has(entry.data.date)) continue;
       dates.add(entry.data.date);
-      records.push({kind,label:labels[kind],date:entry.data.date,title:entry.data.title,href:`/${kind}/${entry.id}/`});
+      records.push({kind,label:labels[kind],date:entry.data.date,title:headline(entry),href:`/${kind}/${entry.id}/`});
     }
   }
   records.sort((a,b) => b.date.localeCompare(a.date) || a.href.localeCompare(b.href));

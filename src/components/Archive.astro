@@ -1,7 +1,10 @@
 ---
+// T-261222-102: 줄 제목은 headline() — 작업일지는 날짜 대신 그날 한 일을 보인다.
+import { headline } from "../lib/post-headline.mjs";
 interface Post {
   id: string;
-  data: { title: string; date: string; summary?: string; version?: string };
+  body?: string;
+  data: { title: string; date: string; summary?: string; version?: string; milestone?: string };
 }
 const {
   posts,
@@ -49,8 +52,8 @@ const ep = (post: Post) => post.data.version?.match(/^ep(\d+)$/i)?.[1];
             <time datetime={post.data.date}>{post.data.date.replaceAll('-', '.')}</time>
             <span>{ep(post) ? `EP.${ep(post)}` : `0${index + 1}`}</span>
           </span>
-          <h3 data-i18n-skip>{post.data.title}</h3>
-          {post.data.summary && <p data-i18n-skip>{post.data.summary}</p>}
+          <h3 data-i18n-skip>{headline(post)}</h3>
+          {post.data.summary && !headline(post).startsWith(post.data.summary.slice(0, 20)) && <p data-i18n-skip>{post.data.summary}</p>}
           <span class="story-read">
             이야기 읽기 <b aria-hidden="true">↗</b>
           </span>
@@ -94,13 +97,13 @@ const ep = (post: Post) => post.data.version?.match(/^ep(\d+)$/i)?.[1];
           </header>
           <ol>
             {entries.map((post) => (
-              <li data-archive-item data-search={[post.data.title, post.data.summary, post.data.date, post.data.version].filter(Boolean).join(" ")}>
+              <li data-archive-item data-search={[post.data.title, headline(post), post.data.summary, post.data.date, post.data.version].filter(Boolean).join(" ")}>
                 <a href={`${base}/${post.id}/`}>
                   <time datetime={post.data.date}>
                     {post.data.date.slice(5).replace("-", ".")}
                   </time>
-                  <span data-i18n-skip>{post.data.title}</span>
-                  {post.data.version && <small>{ep(post) ? `EP.${ep(post)}` : post.data.version}</small>}
+                  <span data-i18n-skip>{headline(post)}</span>
+                  {ep(post) && <small>EP.{ep(post)}</small>}
                   <b aria-hidden="true">↗</b>
                 </a>
               </li>
@@ -203,20 +206,16 @@ const ep = (post: Post) => post.data.version?.match(/^ep(\d+)$/i)?.[1];
     flex-direction: column;
     min-height: 275px; /* tone:fixed: 스토리 카드 고정 높이(의장) */
     padding: var(--tone-space-4);
-    border: 1px solid var(--border);
     border-radius: var(--tone-radius-card);
-    background: var(--accent-bg);
+    border: 0;
+    background: var(--bg-elev);
     text-decoration: none;
-    transition: transform 0.2s;
   }
-  .story-card:hover {
-    transform: translateY(-4px);
-  }
-  .story-1 {
+  .story-card.story-0 {
     background: var(--accent-bg);
   }
-  .story-2 {
-    background: var(--accent-bg);
+  .story-card:hover h3 {
+    color: var(--accent);
   }
   .story-top {
     display: flex;
@@ -300,16 +299,17 @@ const ep = (post: Post) => post.data.version?.match(/^ep(\d+)$/i)?.[1];
   .archive-month ol {
     list-style: none;
   }
-  .archive-month li {
-    border-bottom: 1px solid var(--border-soft);
-  }
   .archive-month a {
+    margin-inline: calc(var(--tone-space-3) * -1);
+    padding-inline: var(--tone-space-3) !important;
+    border-radius: var(--tone-radius-control);
     display: flex;
     gap: var(--tone-card-padding);
     align-items: baseline;
-    padding: var(--tone-card-padding) 0;
+    padding: var(--tone-space-2) 0;
     text-decoration: none;
-    font-size: var(--tone-label-size);
+    font-size: var(--tone-body-size);
+    line-height: var(--tone-body-line);
   }
   .archive-month time {
     font: var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font);
@@ -327,6 +327,11 @@ const ep = (post: Post) => post.data.version?.match(/^ep(\d+)$/i)?.[1];
   }
   .archive-month b {
     font-weight: 400;
+    color: var(--fg-mute);
+  }
+  .archive-month a:hover {
+    background: var(--bg-elev);
+    color: var(--accent);
   }
   .archive-empty {
     text-align: center;

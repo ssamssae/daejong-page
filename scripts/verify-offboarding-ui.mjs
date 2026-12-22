@@ -37,7 +37,8 @@ try {
   assert(history.includes('첫 번째 코드'));assert.equal(await page.locator('meta[property="og:image"]').count(),1);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.goto(base+'/',{waitUntil:'domcontentloaded'});
-  assert.match(await page.locator('.studio-strip').innerText(),/웹 서비스\s+3/);
+  // T-261222-102: 첫 화면의 제품 숫자 줄은 회사 홈과 겹치고 자주 낡아 뺐다.
+  assert.equal(await page.locator('.studio-strip').count(),0);
  }
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({base,active:13,retired:27,widths:[390,1440],filter_search:'pass',timeline:'pass',metadata:'pass',work_summary:'pass',errors},null,2));

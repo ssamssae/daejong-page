@@ -5,7 +5,7 @@
     id="site-search-input"
     type="search"
     name="q"
-    placeholder="제목이나 본문의 단어"
+    placeholder="기록에서 찾기"
     autocomplete="off"
     enterkeyhint="search"
   />
@@ -163,10 +163,26 @@
 <style>
   /* T-261024-058: 라벨·입력칸은 공용 부품(.mb-field·.mb-label·.mb-input)이 정한다. 여기에는 결과 판 배치만 적고
      간격·글자 크기는 공용 톤 값(--tone-*)만 쓴다 — 직접 숫자 0. */
+  /* T-261222-102: 쪽 제목보다 앞에 서지 않게 오른쪽 작은 칸으로 둔다. 이름표는 화면 읽기 도구에만 들린다. 결과 판은 칸 아래로 뜬다. */
   .site-search {
-    margin: 0 0 var(--tone-space-4);
+    position: relative;
+    z-index: 5;
+    width: min(100%, 320px); /* tone:fixed: 검색 칸 폭 */
+    margin: 0 0 var(--tone-space-4) auto;
+  }
+  .site-search > .mb-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .site-search-panel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: min(calc(100vw - var(--tone-gutter) * 2), var(--tone-flow-max));
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
     background: var(--bg);
@@ -219,7 +235,11 @@
   }
   @media (max-width: 650px) {
     .site-search {
-      margin-bottom: var(--tone-space-3);
+      width: 100%;
+      margin-bottom: var(--tone-space-4);
+    }
+    .site-search-panel {
+      width: 100%;
     }
   }
 </style>
