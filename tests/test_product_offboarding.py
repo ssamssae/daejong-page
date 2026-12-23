@@ -59,11 +59,14 @@ class ProductOffboarding(unittest.TestCase):
             self.assertFalse(any(obsolete in url for url in urls), obsolete)
 
     def test_miniapps_and_web_tools_match_company_home(self):
-        # T-261220-028: 회사 목록 live — 토스 미니앱은 1개(T-261222-039 부터 테란), 무료 웹 도구 8곳.
+        # T-261220-028: 회사 목록 live — 토스 미니앱은 1개(T-261222-039 부터 올인원 앱 「듬뿍」), 무료 웹 도구 8곳.
         page = Page(ROOT / 'dist/products/index.html')
         miniapps = re.search(r'<section\b[^>]*id="toss-miniapps"[\s\S]*?</section>', page.source).group()
         self.assertEqual(len(re.findall(r'href="https://tossminiapp\.com/d/[a-z0-9-]+"', miniapps)), 1)
         self.assertIn('href="https://tossminiapp.com/d/terran"', miniapps)
+        # T-261223-046: 앱 이름은 「듬뿍」, 주소의 terran 은 그대로 둔다.
+        self.assertIn('듬뿍', miniapps)
+        self.assertNotIn('테란', miniapps)
         self.assertNotIn('mun-yeon-yakguk', page.source)
         self.assertNotIn('data-catalog-item', miniapps)
         tools = re.search(r'<section\b[^>]*id="web-tools"[\s\S]*?</section>', page.source).group()
