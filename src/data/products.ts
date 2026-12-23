@@ -145,14 +145,15 @@ export const tools = [
   },
 ];
 
-// T-261220-028: 토스 미니앱은 회사 목록 live 인 「문 연 약국」만 둔다.
+// T-261222-039: 토스 미니앱은 「테란」 하나다. 「문 연 약국」 미니앱은 2027-01-22 에 닫히고 약국은 테란 안의 칸이라 웹 도구로 옮겼다(대종님 2026-12-23).
 //   첫이름·토정·모여요는 웹 주소로 카탈로그 카드에 두고, 내린 미니앱은 retired-products.json 으로 옮긴다.
 //   주소 칸 이름이 url 이 아니라 href 인 것은 뉴스레터 링크 허용 목록(nl-product-links)이 카탈로그 카드 링크만 담기 때문이다.
 export const miniApps = [
-  { ...productIcon('yakguk'), name: '문 연 약국', desc: '사는 곳을 고르면 지금·일요일·밤에 여는 약국이 나와요.', href: 'https://tossminiapp.com/d/mun-yeon-yakguk' },
+  { ...productIcon('terran'), name: '테란', desc: '계산기와 서류 도구를 한곳에 모았어요.', href: 'https://tossminiapp.com/d/terran' },
 ];
 
 export const webTools = [
+  { id: 'yakguk', name: '문 연 약국', desc: '사는 곳을 고르면 지금·일요일·밤에 여는 약국이 나와요. 테란 안에 있어요.', href: 'https://terran.kangdaejong.com/yakguk/?src=kdj-tools' },
   { id: 'yeonmal', name: '연말정산 미리 계산기 2026', desc: '연봉과 올해 쓴 돈을 넣으면 2027년 1월 연말정산 환급·추가 납부를 미리 계산해요.', href: 'https://yeonmal.kangdaejong.com/?src=kdj-tools' },
   { id: 'toejik', name: '퇴직금 계산기 2026', desc: '입사일과 최근 3개월 세전 월급을 넣으면 예상 퇴직금을 계산해요.', href: 'https://toejik.kangdaejong.com/?src=kdj-tools' },
   { id: 'calendar', name: '2027 달력 만들기', desc: '공휴일·대체공휴일·음력을 넣은 2027년 달력을 A4·탁상 크기 그림이나 PDF로 받아 인쇄해요.', href: 'https://calendar.kangdaejong.com/?src=kdj-tools' },

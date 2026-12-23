@@ -59,16 +59,18 @@ class ProductOffboarding(unittest.TestCase):
             self.assertFalse(any(obsolete in url for url in urls), obsolete)
 
     def test_miniapps_and_web_tools_match_company_home(self):
-        # T-261220-028: 회사 목록 live — 토스 미니앱은 문 연 약국 1개, 무료 웹 도구 7곳.
+        # T-261220-028: 회사 목록 live — 토스 미니앱은 1개(T-261222-039 부터 테란), 무료 웹 도구 8곳.
         page = Page(ROOT / 'dist/products/index.html')
         miniapps = re.search(r'<section\b[^>]*id="toss-miniapps"[\s\S]*?</section>', page.source).group()
         self.assertEqual(len(re.findall(r'href="https://tossminiapp\.com/d/[a-z0-9-]+"', miniapps)), 1)
-        self.assertIn('href="https://tossminiapp.com/d/mun-yeon-yakguk"', miniapps)
+        self.assertIn('href="https://tossminiapp.com/d/terran"', miniapps)
+        self.assertNotIn('mun-yeon-yakguk', page.source)
         self.assertNotIn('data-catalog-item', miniapps)
         tools = re.search(r'<section\b[^>]*id="web-tools"[\s\S]*?</section>', page.source).group()
         for host in ['yeonmal', 'toejik', 'calendar', 'jibang', 'docbox', 'talkyear']:
             self.assertIn(f'href="https://{host}.kangdaejong.com/?src=kdj-tools"', tools)
         self.assertIn('href="https://kangdaejong.com/alba/?src=kdj-tools"', tools)
+        self.assertIn('href="https://terran.kangdaejong.com/yakguk/?src=kdj-tools"', tools)
 
     def test_work_summary_counts_the_restored_web_service(self):
         page = Page(ROOT / 'dist/work/index.html')
