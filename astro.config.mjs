@@ -4,6 +4,7 @@ import remarkNoteLinks from './src/lib/remark-note-links.mjs';
 import rehypeGlossaryTips from './src/lib/rehype-glossary-tips.mjs';
 import rehypeAppStoreCampaign from './src/lib/rehype-appstore-campaign.mjs';
 import rehypeRetiredStoreLinks from './src/lib/rehype-retired-store-links.mjs';
+import rehypePrivateRepoLinks from './src/lib/rehype-private-repo-links.mjs';
 import sitemap from '@astrojs/sitemap';
 
 // T-260728-093 축2: sitemap 을 수기 정적 파일(31 URL)에서 자동생성으로 전환.
@@ -21,7 +22,8 @@ export default defineConfig({
   site: 'https://work.kangdaejong.com',
   output: 'static',
   // T-261025-009: 인사이트·작업일지 본문의 사전 용어에 한 줄 풀이 툴팁(src/lib/rehype-glossary-tips.mjs, 모양·동작은 TermTips.astro).
-  markdown: { remarkPlugins: [['remark-gfm', { singleTilde: false }], remarkDropTitle, remarkNoteLinks], rehypePlugins: [rehypeRetiredStoreLinks, rehypeGlossaryTips, rehypeAppStoreCampaign] },
+  // T-261223-005: 비공개 저장소 링크는 용어 툴팁 뒤에 푼다. 링크 안 글자는 툴팁을 타지 않은 채로 남는다.
+  markdown: { remarkPlugins: [['remark-gfm', { singleTilde: false }], remarkDropTitle, remarkNoteLinks], rehypePlugins: [rehypeRetiredStoreLinks, rehypeGlossaryTips, rehypePrivateRepoLinks, rehypeAppStoreCampaign] },
   integrations: [
     sitemap({
       filter: (page) => !NOINDEX_PATHNAMES.includes(new URL(page).pathname),
