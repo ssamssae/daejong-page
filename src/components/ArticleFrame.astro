@@ -116,7 +116,7 @@ const context = label === '인사이트'
     line-height: 1.8;
     margin-top: var(--tone-space-4);
     max-width: 100%;
-    overflow-x: auto; /* T-261223-005: 끊기지 않는 긴 코드 이름은 이 줄 안에서만 가로로 스크롤 */
+    overflow-wrap: anywhere; /* T-261224-007: 끊기지 않는 긴 코드 이름은 잘리지 않게 줄을 바꾼다 */
   }
   .reading-meta {
     display: flex;

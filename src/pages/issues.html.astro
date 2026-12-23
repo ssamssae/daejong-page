@@ -342,7 +342,7 @@ const badgeClass = (kind: 'severity' | 'recurrence', level?: string | null) => {
       color: var(--fg);
       min-height: 260px; /* tone:fixed: 이슈 카드 고정 높이(편집 의장) */
       min-width: 0; /* T-261223-005: 긴 식별자가 카드 폭을 화면 밖으로 밀지 않게 */
-      overflow-x: auto;
+      overflow-wrap: anywhere; /* T-261224-007: 카드째 굴리지 않고 긴 이름만 줄을 바꾼다 */
       padding: var(--tone-card-padding);
       text-decoration: none;
     }
