@@ -180,13 +180,16 @@ for (const [path, selector] of [['/issues.html/', '.issue-card.primary'], ['/dea
 
 // 자를 먼저 잰다: 답을 아는 글자로 이 검사가 결함을 놓치지 않는지 본다.
 test('재는 법: 투명한 글자색·겹친 투명도·그림 바탕을 바르게 가려낸다', async ({ page }) => {
-  await page.setContent(`<body style="margin:0;background:#fff;font:16px sans-serif">
-    <p id="a" style="background:rgb(234,241,254);color:color(srgb 1 1 1 / 0.7)">가 흰 글자</p>
-    <p id="b" style="color:#000">나 검은 글자</p>
-    <div style="background:#000;opacity:.5"><p id="c" style="color:#fff">다 반투명 칸</p></div>
-    <p id="d" style="background:linear-gradient(#000,#fff);color:#fff">라 그러데이션</p>
-    <p id="e" style="color:#949494;font-size:24px">마 큰 글자</p>
-    <p id="f" style="display:none;color:#fff">바 숨은 글자</p>`);
+  // 답이 정해진 시험용 색이라 공용 색 변수를 쓰지 않는다(회사 색이 바뀌어도 답은 그대로다).
+  await page.setContent([
+    '<body style="margin:0;background:#fff;font:16px sans-serif">', // tokens:fixed
+    '<p style="background:rgb(234,241,254);color:color(srgb 1 1 1 / 0.7)">가 흰 글자</p>', // tokens:fixed
+    '<p style="color:#000">나 검은 글자</p>',
+    '<div style="background:#000;opacity:.5"><p style="color:#fff">다 반투명 칸</p></div>', // tokens:fixed
+    '<p style="background:linear-gradient(#000,#fff);color:#fff">라 그러데이션</p>', // tokens:fixed
+    '<p style="color:#949494;font-size:24px">마 큰 글자</p>',
+    '<p style="display:none;color:#fff">바 숨은 글자</p>', // tokens:fixed
+  ].join(''));
   const { measured, unmeasured } = await measure(page);
   expect(measured.map(({ sample, ratio, need }) => [sample[0], ratio, need])).toEqual([
     ['가', 1.09, 4.5], ['나', 21, 4.5], ['다', 3.97, 4.5], ['마', 3.03, 3],
