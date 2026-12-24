@@ -347,20 +347,10 @@ const badgeClass = (kind: 'severity' | 'recurrence', level?: string | null) => {
       text-decoration: none;
     }
 
-    .issue-card.primary {
-      background: var(--fg);
-      border-color: var(--fg);
-      color: var(--bg);
-    }
-
     .issue-card:hover {
       color: var(--fg);
       border-color: var(--fg);
       text-decoration: none;
-    }
-
-    .issue-card.primary:hover {
-      color: var(--bg);
     }
 
     .card-top {
@@ -370,9 +360,10 @@ const badgeClass = (kind: 'severity' | 'recurrence', level?: string | null) => {
       margin-bottom: var(--tone-space-6);
     }
 
+    /* T-261224-037: 첫 카드의 바탕은 notebook.css 가 연한 파랑으로 준다. 그 위 글자는 --fg-dim 이상이어야 읽힌다. */
     .issue-card.primary .card-top,
     .issue-card.primary p {
-      color: color-mix(in srgb, var(--bg) 70%, transparent);
+      color: var(--fg-dim);
     }
 
     .issue-card h3 {
@@ -408,8 +399,8 @@ const badgeClass = (kind: 'severity' | 'recurrence', level?: string | null) => {
     }
 
     .issue-card.primary .badge-row span {
-      border-color: color-mix(in srgb, var(--bg) 30%, transparent);
-      color: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-color: var(--line-strong);
+      color: var(--fg-dim);
     }
 
     .severity-high,

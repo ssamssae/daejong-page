@@ -330,16 +330,11 @@ const formatMonth = (month: string) => month.replace('-', '.');
       text-decoration: none;
     }
 
-    .dead-card.primary {
-      border-color: transparent;
-      background: var(--fg);
-      color: var(--bg);
-    }
-
+    /* T-261224-037: 첫 카드의 바탕은 notebook.css 가 연한 파랑으로 준다. 그 위 글자는 --fg-dim 이상이어야 읽힌다. */
     .dead-card.primary .card-topline,
     .dead-card.primary .summary,
     .dead-card.primary .read-more {
-      color: color-mix(in srgb, var(--bg) 72%, transparent);
+      color: var(--fg-dim);
     }
 
     .card-topline {

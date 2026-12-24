@@ -14,7 +14,7 @@ for(const width of [390,1440]) test(`shared homepage tone across workshop routes
  for(const path of ['/','/products/','/worklog/','/newsletter/','/system/','/timeline.html/','/stack.html/','/how-i-use-ai/']){
   const response=await page.goto(path);expect(response.status(),path).toBe(200);
   await expect(page.locator('mb-header .brand')).toContainText('강대종');
-  await expect(page.locator('mb-header .links a')).toHaveText(['제품','지금까지','회사','기록','공지'],{useInnerText:true}); // T-261213-076: 지금 공용 머리말 메뉴(옛 기대값 프로젝트·앱·연락)
+  await expect(page.locator('mb-header .links a')).toHaveText(['제품','지금까지','회사','기록','공지','매출'],{useInnerText:true}); // T-261213-076: 지금 공용 머리말 메뉴(옛 기대값 프로젝트·앱·연락). T-261224-037: 「매출」 추가
   await expect(page.locator('body')).toHaveCSS('background-color',rgb('light','--bg'));
   expect(await page.locator('body').evaluate(e=>getComputedStyle(e).getPropertyValue('--accent').trim())).toBe(brandTokens.light['--accent']);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path).toBe(true);
