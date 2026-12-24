@@ -11,6 +11,7 @@ const {
   headings = [],
   sourceHref,
   searchable = false,
+  webtoon = [],
 } = Astro.props;
 const sections = headings.filter(
   (heading: { depth: number }) => heading.depth === 2,
@@ -53,6 +54,18 @@ const context = label === '인사이트'
     </header>
     <p class="lang-ko-only" data-en-only>This post is available in Korean only.</p>
     <aside class="reading-context"><p>{context}</p>{sourceHref && <a href={sourceHref}>기록 원문 보기 ↗</a>}</aside>
+    {
+      webtoon.length > 0 && (
+        <figure class="reading-webtoon" data-i18n-skip>
+          <div>
+            {webtoon.map((panel: { src: string; alt: string }) => (
+              <img src={panel.src} alt={panel.alt} width="960" height="960" decoding="async" />
+            ))}
+          </div>
+          <figcaption>이 글을 4컷으로 옮겼어요. 그림은 AI가 그렸어요. Created with Grok</figcaption>
+        </figure>
+      )
+    }
     <div class="reading-layout">
       {
         sections.length > 0 && (
@@ -91,6 +104,11 @@ const context = label === '인사이트'
   .lang-ko-only { max-width:900px; /* tone:fixed: 글 머리열 편집 폭(.reading-context 와 같음) */ margin-left:auto; }
   .reading-context { max-width:900px; /* tone:fixed: 글 머리열 편집 폭(본문보다 넓음) */ margin:0 0 var(--tone-space-5) auto; padding:var(--tone-space-3) var(--tone-space-4); background:var(--bg-elev); border-left:3px solid var(--accent); font-size:var(--tone-label-size); line-height:1.8; }
   .reading-context a { display:inline-block; margin-top:var(--tone-space-1); }
+  /* T-261224-033: 넓은 화면은 두 칸씩, 휴대폰은 한 칸씩 — 2×2 한 장이면 휴대폰에서 컷 안 글자가 안 읽힌다 */
+  .reading-webtoon { max-width:900px; /* tone:fixed: 글 머리열 편집 폭(.reading-context 와 같음) */ margin:0 0 var(--tone-section-gap) auto; }
+  .reading-webtoon > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:var(--tone-space-3); }
+  .reading-webtoon img { display:block; width:100%; height:auto; border-radius:var(--tone-radius-control); }
+  .reading-webtoon figcaption { margin-top:var(--tone-space-3); color:var(--fg-mute); font-size:var(--tone-caption-size); }
   .reading-neighbors { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:var(--tone-space-3); margin-top:var(--tone-space-6); }
   .reading-neighbors a { border:1px solid var(--border); border-radius:var(--tone-radius-card); padding:var(--tone-card-padding); text-decoration:none; overflow-wrap:anywhere; }
   .reading-neighbors small { display:block; color:var(--fg-mute); margin-bottom:var(--tone-space-2); }

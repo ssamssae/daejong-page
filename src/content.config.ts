@@ -10,6 +10,8 @@ const schema = z.object({
   summary: z.string().optional(),
   // T-261012-042: 그날이 흐름을 바꾼 날이면 짧은 제목 한 줄. 타임라인 「주요 마일스톤」이 이 값을 자동으로 읽는다.
   milestone: z.string().optional(),
+  // T-261224-033: 글을 옮긴 4컷 웹툰. 본문(.prose) 밖에 그려서 발행 확인이 견주는 본문 글자는 그대로다.
+  webtoon: z.array(z.object({ src: z.string(), alt: z.string() })).optional(),
 });
 
 const mk = (dir: string) =>
