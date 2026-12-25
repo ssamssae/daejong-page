@@ -16,7 +16,7 @@ const { Content, headings } = await render(post);
 ---
 
 <Layout
-  title={`${post.data.title} — 작업일지`}
+  title={post.data.title}
   description={post.data.summary ?? post.data.title}
   image={ogImagePath("worklog", post.id)}
 >
