@@ -46,6 +46,7 @@
 .hero-stats dd {
   font: var(--tone-weight-bold) 38px/1.2 var(--tone-font); /* tone:fixed: 통계 디스플레이 숫자(의장) */
   color: var(--fg);
+  overflow-wrap: anywhere;
 }
 .hero-summary {
   font: var(--tone-caption-size)/var(--tone-caption-line) var(--tone-font);

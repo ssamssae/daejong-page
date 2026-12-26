@@ -75,3 +75,9 @@
 - 구현: 빌드 때 `src/lib/rehype-glossary-tips.mjs`(사전 읽기 `src/lib/glossary-terms.mjs`)가 표시를 달고(`astro.config.mjs` 의 `rehypePlugins`), `src/components/TermTips.astro` 가 모양(공용 톤 이름만)과 여닫기를 맡는다. 사전이 바뀌면 다음 빌드에 자동 반영된다. 로컬에서 플러그인 코드를 고친 뒤에는 `node_modules/.astro/data-store.json`(본문 결과 저장분)을 지우고 빌드해야 반영된다 — CI 는 매번 새로 설치하므로 영향 없음.
 - 근거: `scripts/test-glossary-tips.mjs`(prebuild, 14개), `tests/term-tips.spec.mjs`(미리보기 서버 대상 5개 — 마우스·키보드·ESC·휴대전화 누르기·360px 화면 안). 2026-10-25 제우스 로컬 — 전체 빌드·postbuild 검사 통과(직접 숫자 707 ≤ 기준선 707), 브라우저 시험 16개 통과, 399편에 1,729개(한 편 최대 12개).
 - 미확인·갱신 조건: 공개 배포 뒤 실제 화면.
+
+## 컴퓨터 수·공용 메뉴의 영어·글자 200% — T-261226-111
+
+- 컴퓨터 수: 시스템 안내(`/work/system/`)와 `/work/vibecoding.html` 의 수는 `src/data/fleet-topology.ts` 의 노드 수와 같아야 한다. `tests/company-facts.test.mjs` 가 짓기 전에 본다.
+- 공용 메뉴의 영어: 회사 홈 `public/mb-components.js` 에 이름이 늘면 `src/data/i18n-en.json` 과 위 시험의 목록에 같이 넣는다.
+- 글자 200%: 폭 390 에서 쪽이 옆으로 밀리지 않는다. 표는 표 안에서만 밀린다. 바닥글의 메일 주소와 안내 쪽(`.guide-page`)의 긴 낱말은 줄을 바꾼다.
