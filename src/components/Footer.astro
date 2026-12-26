@@ -90,7 +90,7 @@ import { company } from "../data/site";
   }
   .footer-brand {
     display: grid;
-    grid-template-columns: 42px 1fr;
+    grid-template-columns: 42px minmax(0, 1fr);
     gap: 0 var(--tone-space-2);
     align-content: start;
     font-size: var(--tone-label-size);
@@ -105,6 +105,7 @@ import { company } from "../data/site";
   .footer-brand a {
     color: var(--fg-dim);
     font-size: var(--tone-caption-size);
+    overflow-wrap: anywhere; /* T-261226-111: 글자를 두 배로 키우면 메일 주소가 쪽을 옆으로 밀었다. */
   }
   .biz {
     display: flex;

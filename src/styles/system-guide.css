@@ -2,7 +2,8 @@
 /* T-261024-060: 직접 숫자 → var(--tone-*) 연결. 제목 크기·자간은 공용 studio-page.css
    (body.studio-page main#main-content h1/h2/h3)가 특이도로 이기므로 여기선 정의하지 않는다.
    쇼케이스 전용 숫자(포스터)만 tone:fixed 로 남긴다. */
-.guide-page { --guide-surface:var(--bg); color:var(--fg); }
+.guide-page { --guide-surface:var(--bg); color:var(--fg); overflow-wrap:anywhere; } /* T-261226-111: 글자를 두 배로 키워도 긴 낱말이 쪽을 옆으로 밀지 않는다. 표는 표 안에서만 밀린다. */
+.guide-page table { overflow-wrap:normal; }
 .guide-crumb { display:flex; flex-wrap:wrap; gap:var(--tone-space-2); font-size:var(--tone-caption-size); color:var(--fg-dim); }
 .guide-crumb a { text-decoration:none; }
 .guide-hero { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; gap:var(--tone-section-gap); padding:var(--tone-hero-top) 0 var(--tone-section-gap); }
@@ -55,13 +56,13 @@
 .guide-note-list time { font-size:var(--tone-caption-size); color:var(--fg-dim); }
 @media(max-width:900px) { .guide-hero{gap:var(--tone-space-5)}.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-poster{padding:var(--tone-space-4)}.guide-heading{display:block} }
 @media(max-width:620px) {
- .guide-hero{grid-template-columns:1fr;gap:var(--tone-space-5);padding:var(--tone-hero-top) 0 var(--tone-hero-top)}
+ .guide-hero{grid-template-columns:minmax(0,1fr);gap:var(--tone-space-5);padding:var(--tone-hero-top) 0 var(--tone-hero-top)}
  .guide-poster{min-height:300px} /* tone:fixed: 포스터 모바일 고정 높이 */
  .guide-poster>strong{font-size:var(--tone-display-size)}
- .guide-grid,.guide-grid.two,.guide-note-list{grid-template-columns:1fr}
+ .guide-grid,.guide-grid.two,.guide-note-list{grid-template-columns:minmax(0,1fr)}
  .guide-tabs{gap:var(--tone-space-3) var(--tone-space-4)}
  .guide-section{padding:var(--tone-space-6) 0}
- .guide-row{grid-template-columns:1fr;gap:var(--tone-space-2)}
+ .guide-row{grid-template-columns:minmax(0,1fr);gap:var(--tone-space-2)}
  .guide-end{padding:var(--tone-space-5) var(--tone-space-4)}
  .guide-page th,.guide-page td{padding:var(--tone-space-3) var(--tone-space-1);font-size:var(--tone-caption-size)}
  .guide-search label{flex-basis:100%}
