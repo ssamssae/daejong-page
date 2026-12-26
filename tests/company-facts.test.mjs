@@ -14,7 +14,7 @@ test('시스템 안내의 컴퓨터 수가 노드 구성 원본(fleet-topology.t
   const { desc } = JSON.parse(read('src/data/system-guide.json')).modules.find((m) => m.key === 'stack');
   assert.ok(desc.startsWith(`${KO[nodes]} 대의 컴퓨터,`), desc);
   assert.ok(dict[desc].startsWith(`${EN[nodes]} computers,`), dict[desc]);
-  assert.ok(read('src/pages/vibecoding.html.astro').includes(`컴퓨터 ${nodes}대와 5종 브릿지`));
+  assert.ok(read('src/pages/vibecoding.html.astro').includes(`컴퓨터 ${nodes}대와 여러 브릿지`));
 });
 
 // 회사 홈 public/mb-components.js 의 둘러보기 판·꼬리말 이름. 그 파일에 이름이 늘면 여기에도 넣는다.
