@@ -344,7 +344,7 @@ import '../styles/lab.css';
         <dl class="hero-stats" aria-label="AI 용어집 요약">
           <div>
             <dt>누적 용어</dt>
-            <dd><!--AUTO-HERO-TERMS-START-->1344<!--AUTO-HERO-TERMS-END--><span class="unit">개</span></dd>
+            <dd><!--AUTO-HERO-TERMS-START-->1349<!--AUTO-HERO-TERMS-END--><span class="unit">개</span></dd>
           </div>
           <div>
             <dt>카테고리</dt>
@@ -1158,7 +1158,7 @@ import '../styles/lab.css';
     <div class="term">
       <h3>4비트 양자화</h3>
       <p>모델 숫자를 4비트로 줄여 메모리를 아끼는 방법. 품질이 조금 떨어질 수 있다.</p>
-      <span class="src">영상: 2026-12-09-mac-studio-m5-ultra-dgx-spark-sudoremove.md</span>
+      <span class="src">영상: 2026-12-09-mac-studio-m5-ultra-dgx-spark-sudoremove.md, 2026-12-29-mac-mini-24gb-muse-glimmer-solostack.md</span>
     </div>
 
     <div class="term">
@@ -1309,6 +1309,18 @@ import '../styles/lab.css';
       <h3>워터멜론(Watermelon)</h3>
       <p>메타가 곧 낸다고 한 큰 모델의 개발 이름. 사전 학습이 훨씬 앞선 모델이라고 했다.</p>
       <span class="src">영상: 2026-12-26-zuckerberg-muse-free-agent-techty.md</span>
+    </div>
+
+    <div class="term">
+      <h3>덴스(dense) 모델</h3>
+      <p>토큰마다 모든 가중치를 계산하는 구조. 몇 개 전문가만 골라 계산하는 MoE(전문가 혼합)와 반대라 같은 크기라도 계산이 많다.</p>
+      <span class="src">영상: 2026-12-29-mac-mini-24gb-muse-glimmer-solostack.md</span>
+    </div>
+
+    <div class="term">
+      <h3>추측 디코딩(메두사)</h3>
+      <p>작은 초안 모델이 다음 토큰 여러 개를 미리 쓰고 큰 모델이 한 번에 검사해 맞는 것만 남기는 가속법. 답 품질은 같고 속도만 오른다.</p>
+      <span class="src">영상: 2026-12-29-mac-mini-24gb-muse-glimmer-solostack.md</span>
     </div>
 
     <h2>하니스 · 패턴</h2>
@@ -2636,7 +2648,7 @@ import '../styles/lab.css';
     <div class="term">
       <h3>하니스</h3>
       <p>모델의 도구 호출, 상태, 검증과 실행 순서를 관리하는 주변 소프트웨어.</p>
-      <span class="src">영상: 2026-09-13-ed-zitron-ai-economics.md</span>
+      <span class="src">영상: 2026-09-13-ed-zitron-ai-economics.md, 2026-12-29-mac-mini-24gb-muse-glimmer-solostack.md</span>
     </div>
 
     <div class="term">
@@ -2762,7 +2774,7 @@ import '../styles/lab.css';
     <div class="term">
       <h3>샌드박스</h3>
       <p>Claude Code에 들어 있는 오픈소스 격리 환경. 사람이 고리 밖에 있는 루프에서 같이 쓰라고 한다.</p>
-      <span class="src">영상: 2026-09-25-printing-press-agent-loops-boris.md, 2026-11-19-claude-code-lydia-internal-usage-mindung.md, 2026-12-21-anthropic-ai-software-development-techbridge.md</span>
+      <span class="src">영상: 2026-09-25-printing-press-agent-loops-boris.md, 2026-11-19-claude-code-lydia-internal-usage-mindung.md, 2026-12-21-anthropic-ai-software-development-techbridge.md, 2026-12-29-mac-mini-24gb-muse-glimmer-solostack.md</span>
     </div>
 
     <div class="term">
@@ -3298,7 +3310,7 @@ import '../styles/lab.css';
     <div class="term">
       <h3>KV 캐시</h3>
       <p>긴 컨텍스트를 처리할 때 토큰별 키·값 상태를 저장하는 메모리. 컨텍스트 길이가 커질수록 별도 VRAM을 잡아먹는다.</p>
-      <span class="src">영상: 2026-07-05-local-llm-r9700-hermes-dantes-datalab.md, 2026-12-17-mac-mini-32gb-qwen4-splash-ssd-drivetechodyssey.md</span>
+      <span class="src">영상: 2026-07-05-local-llm-r9700-hermes-dantes-datalab.md, 2026-12-17-mac-mini-32gb-qwen4-splash-ssd-drivetechodyssey.md, 2026-12-29-mac-mini-24gb-muse-glimmer-solostack.md</span>
     </div>
 
     <div class="term">
@@ -3467,6 +3479,12 @@ import '../styles/lab.css';
       <h3>MFlashKV</h3>
       <p>미니맥스가 2026년 12월 7일 공개한, KV 캐시를 SSD에 두고 GPU가 바로 꺼내 쓰는 방식.</p>
       <span class="src">영상: 2026-12-17-mac-mini-32gb-qwen4-splash-ssd-drivetechodyssey.md</span>
+    </div>
+
+    <div class="term">
+      <h3>글로벌·로컬 어텐션 층</h3>
+      <p>대화 전체를 보는 층과 최근 일부(여기선 2048토큰)만 보는 층. 로컬 층은 옛 기록을 버려 캐시가 덜 커진다.</p>
+      <span class="src">영상: 2026-12-29-mac-mini-24gb-muse-glimmer-solostack.md</span>
     </div>
 
     <h2>도구 통신 (MCP · CLI · API)</h2>
@@ -3987,6 +4005,12 @@ import '../styles/lab.css';
       <span class="src">영상: 2026-12-27-github-ai-opensource-top10-2026-oneulai.md</span>
     </div>
 
+    <div class="term">
+      <h3>OpenAI 호환 API</h3>
+      <p>OpenAI 와 같은 형식으로 묻고 답하는 서버. 주소와 모델 이름만 넣으면 여러 채팅 화면·코딩 에이전트에 붙는다.</p>
+      <span class="src">영상: 2026-12-29-mac-mini-24gb-muse-glimmer-solostack.md</span>
+    </div>
+
     <h2>지식 · 컨텍스트 자산</h2>
 
     <div class="term">
@@ -4376,7 +4400,7 @@ import '../styles/lab.css';
     <div class="term">
       <h3>프롬프트 인젝션</h3>
       <p>외부 콘텐츠의 지시가 에이전트의 원래 작업이나 규칙을 바꾸도록 유도하는 공격.</p>
-      <span class="src">영상: 2026-09-13-personal-ai-agents-zuckerberg.md</span>
+      <span class="src">영상: 2026-09-13-personal-ai-agents-zuckerberg.md, 2026-12-29-mac-mini-24gb-muse-glimmer-solostack.md</span>
     </div>
 
     <div class="term">
@@ -8477,6 +8501,12 @@ import '../styles/lab.css';
       <h3>상호 확증 번영</h3>
       <p>서로 망하게 하는 힘으로 버티는 「상호 확증 파괴」를 뒤집어, 함께 잘되는 쪽으로 움직이자는 말.</p>
       <span class="src">영상: 2026-12-27-mo-gawdat-five-skills-ai-agentos.md</span>
+    </div>
+
+    <div class="term">
+      <h3>SWE-bench</h3>
+      <p>실제 코드 저장소의 이슈를 고치게 해 점수를 매기는 코딩 시험.</p>
+      <span class="src">영상: 2026-12-29-mac-mini-24gb-muse-glimmer-solostack.md</span>
     </div>
 
     <!-- END_GLOSSARY_DATA -->
