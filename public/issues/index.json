@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "file": "2027-01-02-remote-grep-leftover.md",
+      "date": "2027-01-02",
+      "slug": "remote-grep-leftover",
+      "title": "다른 컴퓨터로 보낸 grep 이 19시간 남아 메모리를 15GB 먹었다",
+      "severity": "medium",
+      "recurrence": "high (같은 꼴이 두 맥에 열네 개 더 남아 있었다)",
+      "scope": "맥 두 대. 에이전트가 ssh 로 찾기 명령을 보내는 모든 작업",
+      "occurred_at": "2027-01-01 23:02 KST (창이 뜬 때 2027-01-02 17:58)",
+      "resolved_at": "2027-01-02 18:05 KST (재발 막는 코드는 같은 날 저녁)",
+      "updated": "2027-01-02T18:37:02+09:00"
+    },
+    {
       "file": "2026-12-20-newsletter-gap-stale-repost.md",
       "date": "2026-12-20",
       "slug": "newsletter-gap-stale-repost",
